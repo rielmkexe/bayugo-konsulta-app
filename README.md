@@ -52,7 +52,7 @@ The bottom navigation covers Home, Notifications, My QR, and Profile. Detail scr
 ## Structure
 
 ```
-bayugo-app/
+.
 ├── index.html          # Screens, SVG icon sprite, sheets/modals
 ├── styles.css          # Design tokens, layout, responsive and print styles
 ├── app.js              # Data, rendering, routing, interactions, persistence

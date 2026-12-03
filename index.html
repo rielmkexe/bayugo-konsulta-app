@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BayuGo-Konsulta — Barangay Bayugo Health Center</title>
+  <meta name="description" content="BayuGo-Konsulta resident app: your family health records, QR check-in, appointments, vaccination cards and barangay health services.">
+  <meta name="theme-color" content="#0b2d8b">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ICON SPRITE
+============================================================ -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5Z"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M14 20h3M20 20h1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/><path d="M17.5 11h.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.2 19.5 6v6c0 4.8-3.4 7.7-7.5 8.8-4.1-1.1-7.5-4-7.5-8.8V6Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h7.5L19 8.5V21H6Z"/><path d="M13 3v6h6"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2"/><path d="M18 14.4A6 6 0 0 1 22 20"/></symbol>
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M4.5 3v5.5a4.5 4.5 0 0 0 9 0V3"/><path d="M9 13v2.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="18" cy="10.5" r="2.5"/></symbol>
+  <symbol id="i-mother" viewBox="0 0 24 24"><circle cx="9" cy="6" r="2.6"/><path d="M4.5 20v-5a4.5 4.5 0 0 1 9 0v5"/><circle cx="17" cy="10.5" r="1.8"/><path d="M14 19v-2.5a3 3 0 0 1 6 0V19"/></symbol>
+  <symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M14 5 19 10 8 21H3v-5Z"/><path d="m7 13 4 4"/><path d="m10 10 4 4"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="7" r="2.4"/><path d="M3.5 20v-4a4.5 4.5 0 0 1 9 0v4"/><path d="M12.5 20v-4a4 4 0 0 1 8 0v4"/><circle cx="12" cy="15.5" r="1.5"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="9" width="19" height="6" rx="3"/><path d="M12 9v6"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 5.5c-2-2-5-2-6.5.5C3.5 9 5 12 5.5 15c.3 1.8.4 4 1.8 4 1.7 0 1.4-4 4.7-4s3 4 4.7 4c1.4 0 1.5-2.2 1.8-4 .5-3 2-6 .5-9C17.5 3.5 14 3.5 12 5.5Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 6.5 3.5 3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.5h3l1.6 4.2-2.3 1.4a12.5 12.5 0 0 0 5.9 5.9l1.4-2.3 4.2 1.6v3a2.2 2.2 0 0 1-2.4 2.2C10.2 18.7 5.3 13.8 4 6.1A2.2 2.2 0 0 1 6.2 3.5Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M5 16a3 3 0 0 1 6 0"/><path d="M14 10h5M14 13h5M14 16h3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3 5.3 13.6a4.2 4.2 0 0 1 6-6l.7.7.7-.7a4.2 4.2 0 0 1 6 6Z"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m3 9 3-3 3 3"/><path d="m21 9-3-3-3 3"/><path d="m6 9 3.5 3.5a2 2 0 0 0 2.8 0L14 11l4 4-4.5 4.5a2 2 0 0 1-2.8 0L6 15Z"/><path d="m6 15-3-3M18 15l3-3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M6 6l2.4 2.4M15.6 15.6 18 18M18 6l-2.4 2.4M8.4 15.6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19Z"/><path d="M12 9v5"/><circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></symbol>
+</svg>
+
+<!-- ============================================================
+     APP SHELL
+============================================================ -->
+<div class="app-shell">
+  <div class="app" id="app">
+
+    <!-- ---------- Persistent header ---------- -->
+    <header class="app-header" id="appHeader">
+      <div class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="BayuGo-Konsulta seal" width="60" height="60">
+        <div class="brand__text">
+          <p class="brand__name">BayuGo-<span>Konsulta</span></p>
+          <p class="brand__greeting" id="greeting">Good Morning!</p>
+        </div>
+      </div>
+      <button class="header-action" id="headerAction" type="button" aria-label="Notifications">
+        <svg class="icon" aria-hidden="true"><use href="#i-bell" id="headerActionUse"/></svg>
+        <span class="header-action__dot" id="headerDot" hidden></span>
+      </button>
+    </header>
+
+    <!-- ---------- Scrollable screens ---------- -->
+    <main class="app-main" id="appMain" tabindex="-1">
+
+      <!-- ================= HOME ================= -->
+      <section class="screen" data-screen="home" aria-label="Home dashboard">
+        <div class="health-id">
+          <span class="health-id__avatar" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+          <div class="health-id__body">
+            <p class="eyebrow">HEALTH ID</p>
+            <h1 class="health-id__name" id="homeUserName">Salvacion, Katherine C.</h1>
+            <p class="health-id__no">Patient No. <strong id="homePatientNo">2026-1234</strong></p>
+          </div>
+        </div>
+
+        <section class="block" aria-labelledby="announcementsTitle">
+          <h2 class="section-title section-title--dashed" id="announcementsTitle">Announcements</h2>
+          <button class="announcement" id="announcementCard" type="button" aria-label="Open announcement"></button>
+          <div class="dots" id="announcementDots" role="tablist" aria-label="Announcements"></div>
+        </section>
+
+        <section class="block" aria-labelledby="quickServicesTitle">
+          <h2 class="section-title" id="quickServicesTitle">Quick Services</h2>
+          <p class="section-sub">How can we help you?</p>
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-nav="book">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+              <span>Book Consultation</span>
+            </button>
+            <button class="quick-card" type="button" data-nav="qr">
+              <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+              <span>My QR Health Card</span>
+            </button>
+            <button class="quick-card" type="button" data-nav="records">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              <span>Health Records</span>
+            </button>
+            <button class="quick-card" type="button" data-nav="family">
+              <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+              <span>Family Tree</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="block block--calendar" aria-labelledby="calendarTitle">
+          <div class="section-row">
+            <h2 class="section-title" id="calendarTitle">Your Calendar</h2>
+            <div class="calendar-actions">
+              <button class="cal-prev" id="calPrev" type="button" aria-label="Previous week">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+              </button>
+              <button class="month-btn" id="calNext" type="button" aria-label="Next week">
+                <span id="calLabel">DECEMBER 2026</span>
+                <span class="month-btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="calendar" id="calendarStrip" role="group" aria-label="Week calendar"></div>
+          <div class="day-appointments" id="dayAppointments"></div>
+        </section>
+      </section>
+
+      <!-- ================= NOTIFICATIONS ================= -->
+      <section class="screen" data-screen="notifications" aria-label="Notifications">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">NOTIFICATIONS</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <div class="chip-row" id="notifFilters" role="group" aria-label="Filter notifications">
+          <button class="chip chip--ghost" type="button" data-action="notif-filters">FILTERS</button>
+          <button class="chip is-active" type="button" data-filter="all">ALL</button>
+          <button class="chip" type="button" data-filter="announcement">ANNOUNCEMENTS</button>
+          <button class="chip" type="button" data-filter="checkin">CHECK IN</button>
+        </div>
+
+        <div class="notif-list" id="notifList"></div>
+      </section>
+
+      <!-- ================= MY QR ================= -->
+      <section class="screen" data-screen="qr" aria-label="My health QR">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">MY HEALTH QR</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <p class="screen-lead">Present this code at the health center.</p>
+
+        <div class="qr-card">
+          <div class="qr-card__frame">
+            <img src="assets/qr-katherine.svg" alt="Health QR code for Katherine C. Salvacion" width="300" height="300">
+          </div>
+          <h2 class="qr-card__name">Katherine C. Salvacion</h2>
+          <p class="qr-card__no">Patient No. 2026-1234</p>
+          <p class="qr-card__hint">You will receive an SMS message</p>
+
+          <div class="note note--info note--compact">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <p>This secure code gives authorized health workers access to your current medical profile.</p>
+          </div>
+
+          <a class="btn btn--primary" href="assets/qr-katherine.svg" download="bayugo-health-qr-katherine.svg">
+            <span>Save QR Code</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= FAMILY TREE ================= -->
+      <section class="screen" data-screen="family" aria-label="Family tree">
+        <h1 class="page-title">Family Tree</h1>
+
+        <div class="family-head">
+          <h2>Your Family, connected</h2>
+          <p id="familyMeta">4 members • Family Data</p>
+        </div>
+
+        <h3 class="family-subtitle">The Salvacion Family</h3>
+        <div class="tree" id="familyTree"></div>
+        <p class="family-hint">Select a member to view their records.</p>
+
+        <button class="btn btn--primary btn--add" type="button" data-sheet="add-member">
+          <span class="btn__round"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          <span>Add family member</span>
+        </button>
+
+        <div class="pending" id="pendingMembers" hidden></div>
+
+        <div class="note note--success">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+          <p>Adults choose what to share. Dependent records are managed by a parent or guardian.</p>
+        </div>
+      </section>
+
+      <!-- ================= DEPENDENT ================= -->
+      <section class="screen" data-screen="dependent" aria-label="Dependent details">
+        <h1 class="page-title">Dependent Details</h1>
+        <p class="page-subtitle">Kiel Salvacion <span>(Son • Minor)</span></p>
+
+        <div class="segmented" role="tablist" aria-label="Dependent information">
+          <button class="segmented__btn is-active" type="button" role="tab" aria-selected="true" data-dep-tab="main">Main Info</button>
+          <button class="segmented__btn" type="button" role="tab" aria-selected="false" data-dep-tab="records">Health Records</button>
+        </div>
+
+        <div class="dep-pane is-active" data-dep-pane="main">
+          <div class="dep-card">
+            <div class="avatar avatar--lg" aria-hidden="true">KS</div>
+            <img class="dep-card__qr" src="assets/qr-kiel.svg" alt="Dependent health QR code for Kiel Salvacion" width="132" height="132">
+            <dl class="dep-meta">
+              <div><dt>Age</dt><dd>7 years old</dd></div>
+              <div><dt>Summary</dt><dd>Shared by Luisa Salvacion</dd></div>
+            </dl>
+          </div>
+
+          <div class="card card--flush">
+            <h3 class="card__title">Digital Vaccination Card</h3>
+            <p class="card__line">Dose 1: 01/10/2025 • Pfizer • Dr. Santos</p>
+            <hr class="rule">
+            <button class="link-btn" type="button" data-nav="vaccination">View Full Vaccination History</button>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="button" data-nav="family">Back to my profile</button>
+
+          <div class="note note--success">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+            <p>Adults choose what to share. Dependent records are managed by a parent or guardian.</p>
+          </div>
+        </div>
+
+        <div class="dep-pane" data-dep-pane="records" hidden>
+          <div class="card card--flush">
+            <div class="card__head">
+              <h3 class="card__title">Immunization Tracker</h3>
+              <span class="badge badge--green">Up to date</span>
+            </div>
+            <ul class="dose-list">
+              <li><span class="dose-list__dot"></span><div><strong>BCG</strong><small>01 Oct 2025 • Barangay Bayugo Health Center</small></div><span class="badge badge--green">Done</span></li>
+              <li><span class="dose-list__dot"></span><div><strong>Measles-Rubella (MR)</strong><small>08 Oct 2025 • Nurse Reyes</small></div><span class="badge badge--green">Done</span></li>
+              <li><span class="dose-list__dot"></span><div><strong>Booster dose</strong><small>15 Jan 2026 • Barangay Bayugo Health Center</small></div><span class="badge badge--green">Done</span></li>
+              <li><span class="dose-list__dot dose-list__dot--next"></span><div><strong>MMR Booster</strong><small>15 Jan 2027 • Upcoming schedule</small></div><span class="badge badge--blue">Next</span></li>
+            </ul>
+            <button class="link-btn" type="button" data-nav="vaccination">Open vaccination certificate</button>
+          </div>
+
+          <div class="card card--flush">
+            <h3 class="card__title">Recent Visit</h3>
+            <p class="card__line"><strong>General Consultation</strong> • 15 Nov 2026</p>
+            <p class="card__line">Dr. Vicky Dela Cruz</p>
+            <p class="card__note">Routine pediatric check-up. Continue vitamins and return for the next scheduled booster.</p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="button" data-nav="family">Back to my profile</button>
+        </div>
+      </section>
+
+      <!-- ================= VACCINATION CARD ================= -->
+      <section class="screen" data-screen="vaccination" aria-label="Vaccination card">
+        <div class="screen-head screen-head--toolbar">
+          <button class="back-btn" type="button" data-nav="dependent" aria-label="Back to dependent details">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">VACCINATION CARD</h1>
+          <button class="icon-btn" type="button" data-action="print-cert" aria-label="Print or save vaccination card">
+            <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
+          </button>
+        </div>
+
+        <div class="cert-wrap" id="vaccinationCertificate">
+          <article class="cert">
+            <header class="cert__head">
+              <img src="assets/logo.png" alt="" width="48" height="48">
+              <div>
+                <h2>BARANGAY BAYUGO HEALTH CENTER</h2>
+                <p>BAYUGO-KONSULTA VACCINATION RECORD</p>
+              </div>
+            </header>
+
+            <div class="cert__body">
+              <div class="cert__columns">
+                <section class="cert__patient">
+                  <h3>PATIENT INFORMATION</h3>
+                  <dl>
+                    <div><dt>Full Name:</dt><dd>Kiel Salvacion</dd></div>
+                    <div><dt>Patient No.:</dt><dd>2026-1234-B</dd></div>
+                    <div><dt>Date of Birth:</dt><dd>14/06/2019</dd></div>
+                    <div><dt>Sex:</dt><dd>Male</dd></div>
+                    <div><dt>Official QR Code:</dt><dd class="cert__qr"><img src="assets/qr-kiel.svg" alt="QR code to verify this vaccination record" width="72" height="72"><span>Scan to Verify</span></dd></div>
+                  </dl>
+                </section>
+
+                <section class="cert__immunization">
+                  <h3>IMMUNIZATION DETAILS</h3>
+                  <table>
+                    <thead>
+                      <tr><th>Date<br>Administered</th><th>Vaccine / Brand</th><th>Dose No.</th><th>Batch /<br>Lot No.</th><th>Administering<br>Provider / Facility</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>01/10/2025</td><td>Pfizer-BioNTech</td><td>1</td><td>AB1234</td><td>Dr. Santos / Bayugo HC</td></tr>
+                      <tr><td>08/10/2025</td><td>Measles-Rubella (MR)</td><td>N/A</td><td>CD5678</td><td>Nurse Reyes / Bayugo HC</td></tr>
+                      <tr><td>15/01/2026</td><td>Booster Dose</td><td>Booster</td><td>TBD</td><td>Barangay Bayugo HC</td></tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+
+              <div class="cert__verify">
+                <div class="cert__seal">
+                  <img src="assets/logo.png" alt="" width="52" height="52">
+                </div>
+                <div class="cert__sign">
+                  <span>Authorized Signature:</span>
+                  <strong>Dr. Vicky Dela Cruz</strong>
+                  <span>Date Signed: 15/01/2026</span>
+                  <span>Digital Certificate ID: VAC-2026-1234B-078</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="cert__foot">
+              <p>THIS CERTIFICATE IS ISSUED ELECTRONICALLY BY THE BARANGAY BAYUGO HEALTH CENTER.</p>
+              <p>FOR INQUIRIES, CONTACT THE HEALTH CENTER. <strong>VERIFY AT QR CODE ABOVE</strong></p>
+            </footer>
+          </article>
+        </div>
+
+        <button class="btn btn--primary btn--block no-print" type="button" data-action="print-cert">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Download / Print Certificate</span>
+        </button>
+        <p class="print-hint no-print">Choose “Save as PDF” in the print dialog to keep a digital copy.</p>
+      </section>
+
+      <!-- ================= MEDICAL HISTORY ================= -->
+      <section class="screen" data-screen="history" aria-label="Medical history">
+        <h1 class="page-title">Medical History</h1>
+
+        <div class="member-head">
+          <h2 id="historyName">Luisa Salvacion</h2>
+          <p id="historyRelation">Mother • Shared family member</p>
+        </div>
+
+        <div class="note note--shared" id="historyAccess">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+          <p>Shared by Luisa • View only access</p>
+        </div>
+
+        <div class="card card--flush">
+          <h3 class="card__title">Health Summary</h3>
+          <dl class="summary-grid" id="historySummary"></dl>
+        </div>
+
+        <div class="section-row section-row--tight">
+          <h2 class="section-title section-title--sm">Medical History</h2>
+          <span class="muted" id="historyVisitsCount">2 visits</span>
+        </div>
+
+        <div class="visit-list" id="historyVisits"></div>
+      </section>
+
+      <!-- ================= HEALTH SERVICES ================= -->
+      <section class="screen" data-screen="services" aria-label="Health services">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">HEALTH SERVICES</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <p class="services-lead">How can we help you?</p>
+        <div class="service-grid" id="serviceGrid"></div>
+
+        <div class="note note--info">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p>Walk-ins are welcome. Book ahead to get a queue number and reduce waiting time.</p>
+        </div>
+      </section>
+
+      <!-- ================= BOOK APPOINTMENT ================= -->
+      <section class="screen" data-screen="book" aria-label="Book an appointment">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">BOOK APPOINTMENT</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <div id="bookFormWrap">
+          <form class="form" id="bookForm" novalidate>
+            <fieldset class="field-group">
+              <legend>Select a service</legend>
+              <div class="service-picker" id="servicePicker"></div>
+              <p class="field-error" data-error="service"></p>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Who is this for?</legend>
+              <div class="patient-picker" id="patientPicker"></div>
+            </fieldset>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Date</span>
+                <input type="date" id="bookDate" name="date" required>
+              </label>
+              <label class="field">
+                <span>Time</span>
+                <select id="bookTime" name="time">
+                  <option value="8:00 AM">8:00 AM</option>
+                  <option value="9:00 AM" selected>9:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="2:00 PM">2:00 PM</option>
+                  <option value="3:00 PM">3:00 PM</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>Pre-consultation</legend>
+              <p class="field-help">Select any symptoms you are experiencing so the health worker can prepare.</p>
+              <div class="check-grid" id="symptomGrid">
+                <label class="check"><input type="checkbox" name="symptom" value="Fever"><span>Fever</span></label>
+                <label class="check"><input type="checkbox" name="symptom" value="Cough or colds"><span>Cough or colds</span></label>
+                <label class="check"><input type="checkbox" name="symptom" value="Headache"><span>Headache</span></label>
+                <label class="check"><input type="checkbox" name="symptom" value="Stomach pain"><span>Stomach pain</span></label>
+                <label class="check"><input type="checkbox" name="symptom" value="Follow-up visit"><span>Follow-up visit</span></label>
+                <label class="check"><input type="checkbox" name="symptom" value="Others"><span>Others</span></label>
+              </div>
+              <label class="field">
+                <span>Notes for the health worker (optional)</span>
+                <textarea id="bookNotes" rows="3" placeholder="Tell us anything else we should know…"></textarea>
+              </label>
+            </fieldset>
+
+            <label class="consent">
+              <input type="checkbox" id="bookConsent">
+              <span>I consent to the collection and processing of my health information by Barangay Bayugo Health Center under the Data Privacy Act of 2012 (RA 10173).</span>
+            </label>
+
+            <p class="field-error" data-error="form"></p>
+
+            <button class="btn btn--primary btn--block" type="submit">Confirm appointment</button>
+          </form>
+        </div>
+
+        <div class="book-success" id="bookSuccess" hidden>
+          <div class="book-success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <h2>Appointment confirmed</h2>
+          <p class="book-success__lead">Please arrive 10 minutes early and present your health QR at the front desk.</p>
+
+          <div class="success-card">
+            <div class="success-card__row"><span>Service</span><strong id="successService">General Consultation</strong></div>
+            <div class="success-card__row"><span>Patient</span><strong id="successPatient">Katherine C. Salvacion</strong></div>
+            <div class="success-card__row"><span>Schedule</span><strong id="successSchedule">—</strong></div>
+            <div class="success-card__row"><span>Reference</span><strong id="successRef">—</strong></div>
+            <div class="success-card__qr">
+              <img id="successQr" src="assets/qr-katherine.svg" alt="Your health check-in QR code" width="150" height="150">
+              <small>Show this QR at the health center</small>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="button" data-nav="home">Back to home</button>
+          <button class="btn btn--ghost btn--block" type="button" data-nav="appointments">View my appointments</button>
+        </div>
+      </section>
+
+      <!-- ================= HEALTH RECORDS ================= -->
+      <section class="screen" data-screen="records" aria-label="Health records">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">HEALTH RECORDS</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <div class="chip-row" id="recordMembers" role="group" aria-label="Select a family member"></div>
+        <div class="record-list" id="recordList"></div>
+      </section>
+
+      <!-- ================= APPOINTMENTS ================= -->
+      <section class="screen" data-screen="appointments" aria-label="My appointments">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">MY APPOINTMENTS</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <div class="segmented segmented--wide" role="tablist" aria-label="Appointment status">
+          <button class="segmented__btn is-active" type="button" role="tab" aria-selected="true" data-appt-tab="upcoming">Upcoming</button>
+          <button class="segmented__btn" type="button" role="tab" aria-selected="false" data-appt-tab="past">Past</button>
+        </div>
+
+        <div id="apptList"></div>
+
+        <button class="btn btn--primary btn--block" type="button" data-nav="book">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          <span>Book new appointment</span>
+        </button>
+      </section>
+
+      <!-- ================= PROFILE ================= -->
+      <section class="screen" data-screen="profile" aria-label="My profile">
+        <div class="profile-card">
+          <div class="avatar avatar--xl" aria-hidden="true">KS</div>
+          <h1 id="profileName">Katherine C. Salvacion</h1>
+          <p>Patient No. 2026-1234</p>
+          <span class="badge badge--light"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg> Verified resident</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><strong id="statFamily">4</strong><span>Family members</span></div>
+          <div class="stat"><strong id="statRecords">3</strong><span>Health records</span></div>
+          <div class="stat"><strong id="statAppointments">0</strong><span>Appointments</span></div>
+        </div>
+
+        <div class="menu-list">
+          <button class="menu-item" type="button" data-sheet="personal-info">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <span class="menu-item__text"><strong>Personal information</strong><small>Name, birthdate, contact details</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-nav="family">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="menu-item__text"><strong>Family members</strong><small>Manage your family health profile</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-nav="records">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span class="menu-item__text"><strong>Health records</strong><small>E-Reseta, certificates and results</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-nav="appointments">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <span class="menu-item__text"><strong>My appointments</strong><small>Upcoming and past consultations</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-sheet="notification-settings">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <span class="menu-item__text"><strong>Notification settings</strong><small>Reminders, results and announcements</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-sheet="privacy">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <span class="menu-item__text"><strong>Privacy &amp; consent</strong><small>Data Privacy Act controls and sharing</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-sheet="help">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span class="menu-item__text"><strong>Help &amp; support</strong><small>Contact the health center</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <p class="profile-foot">BayuGo-Konsulta v1.0 • Barangay Bayugo, Meycauayan, Bulacan</p>
+      </section>
+
+    </main>
+
+    <!-- ---------- FAB ---------- -->
+    <button class="fab" id="fab" type="button" data-nav="book" aria-label="Book an appointment">
+      <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+    </button>
+
+    <!-- ---------- Bottom navigation ---------- -->
+    <nav class="tabbar" id="tabbar" aria-label="Primary navigation">
+      <button class="tabbar__btn is-active" type="button" data-nav="home" aria-label="Home">
+        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+      </button>
+      <button class="tabbar__btn" type="button" data-nav="notifications" aria-label="Notifications">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+        <span class="tabbar__dot" id="tabDot" hidden></span>
+      </button>
+      <span class="tabbar__gap" aria-hidden="true"></span>
+      <button class="tabbar__btn" type="button" data-nav="qr" aria-label="My health QR">
+        <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+      </button>
+      <button class="tabbar__btn" type="button" data-nav="profile" aria-label="My profile">
+        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+      </button>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     GENERIC BOTTOM SHEET
+============================================================ -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet__grab" aria-hidden="true"></div>
+  <div class="sheet__head">
+    <div>
+      <h2 id="sheetTitle">Title</h2>
+      <p id="sheetSubtitle" hidden></p>
+    </div>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="sheet__body" id="sheetBody"></div>
+</div>
+
+<!-- ============================================================
+     DOCUMENT MODAL
+============================================================ -->
+<div class="modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle" hidden>
+  <div class="modal__backdrop" data-close-doc></div>
+  <div class="modal__panel">
+    <div class="modal__bar no-print">
+      <h2 id="docTitle">Health record</h2>
+      <div class="modal__actions">
+        <button class="icon-btn" type="button" data-action="print-doc" aria-label="Print document">
+          <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-close-doc aria-label="Close document">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="doc-paper" id="docBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST
+============================================================ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@ python -m http.server 4173 --bind 127.0.0.1
 Then open:
 
 - Resident app — <http://127.0.0.1:4173/index.html>
-- Health center workspace — <http://127.0.0.1:4173/admin/index.html>
+- Health center workspace — <http://127.0.0.1:4173/admin/index.html> (staff login required)
 
 You can also open the HTML files directly, but a local server is recommended so browser storage, downloads, and print previews behave consistently.
 
@@ -66,6 +66,8 @@ The bottom navigation covers Home, Notifications, My QR, and Profile. Detail scr
 
 A desktop web app for staff at `admin/index.html`. It shares the resident app’s Poppins typography, navy/red palette, and seal logo, with a sidebar/topbar shell sized for 1280 × 890 screens.
 
+Open it from the resident welcome screen with **Health center staff log in**, from the resident login screen, or directly at `admin/index.html`. Staff must sign in before the workspace loads. The login screen lets you choose the **Admin** or **Superadmin** role; the demo account works with any email and password.
+
 | Route | Screen |
 | --- | --- |
 | `#admin/data` | Admin daily operations dashboard |
@@ -75,7 +77,7 @@ A desktop web app for staff at `admin/index.html`. It shares the resident app’
 | `#superadmin/stocks` | Superadmin medicine stocks |
 | `#superadmin/patient-log` | Superadmin patient log |
 
-Use the user menu to switch between the **Admin** (Maria Santos) and **Superadmin** (Dr. Elena Cruz) workspaces; the current screen is preserved. The workspace includes live search and filters, CSV export, stock editing, patient check-in, record editing, pagination, notifications, date snapshots, settings, and help dialogs.
+Use the user menu to switch between the **Admin** (Maria Santos) and **Superadmin** (Dr. Elena Cruz) workspaces; the current screen is preserved. The workspace includes live search and filters, CSV export, stock editing, patient check-in, record editing, pagination, notifications, date snapshots, settings, and help dialogs. Signing out clears the staff session and returns to the login screen.
 
 The workspace uses sample data held in browser memory and resets on reload. Changes made during a session are reflected immediately across the dashboard, stocks, and patient log.
 
@@ -87,7 +89,7 @@ The app is a front-end prototype, so authentication runs locally:
 - The demo MPIN is **2468**. **Skip for demo** also opens the resident app.
 - The verification screen accepts any 6-digit code (**123456** is shown as a hint).
 - Account registration and personal-details screens update the local demo profile.
-- The health center workspace opens directly in the Admin workspace; use the user menu to switch roles. No staff login is required for the demo.
+- The health center workspace has its own staff login screen. Choose **Admin** or **Superadmin**, then use **Use demo account** or enter any email and password. No real staff credentials are required for the demo.
 
 ## Functional flows
 

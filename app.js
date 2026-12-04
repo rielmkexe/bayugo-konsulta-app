@@ -3003,6 +3003,9 @@
       case 'demo-login':
         signInDemo();
         break;
+      case 'staff-login':
+        window.location.href = 'admin/index.html#login';
+        break;
       case 'enter-app':
         state.auth.signedIn = true;
         saveState();

@@ -6,6 +6,22 @@
 (() => {
   'use strict';
 
+  const AUTH_KEY = 'bayugo-workspace-auth';
+  const ROLE_KEY = 'bayugo-workspace-role';
+
+  function readSession(key) {
+    try { return window.sessionStorage.getItem(key); } catch (error) { return null; }
+  }
+
+  function writeSession(key, value) {
+    try {
+      if (value === null) window.sessionStorage.removeItem(key);
+      else window.sessionStorage.setItem(key, value);
+    } catch (error) {
+      /* Session storage is optional for the demo. */
+    }
+  }
+
   /* ------------------------------------------------------------------------
      Reference data
      ------------------------------------------------------------------------ */
@@ -194,6 +210,9 @@
      ------------------------------------------------------------------------ */
 
   const state = {
+    authenticated: readSession(AUTH_KEY) === 'true',
+    loginRole: readSession(ROLE_KEY) === 'superadmin' ? 'superadmin' : 'admin',
+    pendingRoute: null,
     role: 'admin',
     view: 'data',
     historyTab: 'all',
@@ -347,6 +366,13 @@
     const raw = window.location.hash.replace(/^#\/?/, '');
     const parts = raw.split('/').filter(Boolean);
 
+    if (parts[0] === 'login') {
+      state.screen = 'login';
+      return;
+    }
+
+    state.screen = 'app';
+
     if (parts[0] === 'admin' || parts[0] === 'superadmin') {
       state.role = parts[0];
       state.view = VIEWS[parts[1]] ? parts[1] : 'data';
@@ -358,7 +384,8 @@
   }
 
   function normalizeRoute() {
-    const expected = `#${state.role}/${state.view}`;
+    const base = `#${state.role}/${state.view}`;
+    const expected = state.screen === 'login' ? '#login' : base;
     if (window.location.hash !== expected) {
       window.history.replaceState(null, '', expected);
     }
@@ -465,8 +492,104 @@
   }
 
   function render() {
+    if (!state.authenticated) {
+      app.classList.add('is-auth');
+      document.body.dataset.role = state.loginRole;
+      document.title = 'Staff log in • BayuGo-Konsulta Workspace';
+      viewRoot.innerHTML = renderLogin();
+      return;
+    }
+
+    app.classList.remove('is-auth');
     updateChrome();
     renderView();
+  }
+
+  function renderLogin() {
+    const demoUser = USERS[state.loginRole];
+
+    return `
+      <section class="staff-login" aria-labelledby="staffLoginTitle">
+        <a class="staff-login__back" href="../index.html">${icon('chevron-left')} Back to resident app</a>
+
+        <div class="staff-login__brand">
+          <img src="../assets/logo.png" alt="BayuGo-Konsulta seal" width="52" height="52">
+          <span>
+            <strong>BayuGo-<em>Konsulta</em></strong>
+            <small>Health Center Workspace</small>
+          </span>
+        </div>
+
+        <div class="staff-login__card">
+          <p class="eyebrow">Staff access</p>
+          <h1 id="staffLoginTitle">Log in to your workspace</h1>
+          <p class="staff-login__sub">Admin and superadmin access for Barangay Bayugo Health Center.</p>
+
+          <div class="login-roles" role="tablist" aria-label="Workspace role">
+            <button class="${state.loginRole === 'admin' ? 'is-active' : ''}" type="button" role="tab"
+              aria-selected="${state.loginRole === 'admin'}" data-login-role="admin">
+              ${icon('grid')} Admin
+            </button>
+            <button class="${state.loginRole === 'superadmin' ? 'is-active' : ''}" type="button" role="tab"
+              aria-selected="${state.loginRole === 'superadmin'}" data-login-role="superadmin">
+              ${icon('shield')} Superadmin
+            </button>
+          </div>
+
+          <form class="staff-login__form" data-form="staff-login" novalidate>
+            <label class="field">
+              <span>Staff email</span>
+              <input name="email" type="email" autocomplete="username" placeholder="name@bayugo.ph" required>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </label>
+            <p class="staff-login__error" data-error="staff-login" role="alert"></p>
+            <button class="button button--primary button--full" type="submit">Log in to workspace</button>
+          </form>
+
+          <button class="button button--soft button--full staff-login__demo" type="button" data-demo-staff-login>
+            ${icon('check-circle')} Use demo ${escapeHtml(demoUser.role)} account
+          </button>
+
+          <p class="staff-login__hint" data-login-hint>
+            Demo hint: any email and password works. This signs in as ${escapeHtml(demoUser.role)}.
+            You can switch roles from the user menu after signing in.
+          </p>
+        </div>
+
+        <p class="staff-login__foot">Protected under the Data Privacy Act of 2012 (RA 10173).</p>
+      </section>
+    `;
+  }
+
+  function completeStaffLogin(role) {
+    state.authenticated = true;
+    state.loginRole = role;
+    state.role = role;
+    writeSession(AUTH_KEY, 'true');
+    writeSession(ROLE_KEY, role);
+
+    const target = state.pendingRoute || { role, view: 'data' };
+    state.pendingRoute = null;
+
+    showToast(`Signed in to the ${USERS[role].role} workspace.`);
+    setRoute(target.role, target.view);
+  }
+
+  function submitStaffLogin(form) {
+    const email = form.email.value.trim();
+    const password = form.password.value;
+    const error = $('[data-error="staff-login"]', form);
+
+    if (!email || !password) {
+      if (error) error.textContent = 'Enter your staff email and password.';
+      return;
+    }
+
+    if (error) error.textContent = '';
+    completeStaffLogin(state.loginRole);
   }
 
   function renderView() {
@@ -1350,17 +1473,17 @@
     openDialog(`
       <div class="dialog-head">
         <div>
-          <h2 id="dialogTitle">You’re signed out</h2>
-          <p>The demo staff session has ended.</p>
+          <h2 id="dialogTitle">Sign out of the workspace?</h2>
+          <p>You’ll need your staff account to sign back in.</p>
         </div>
         ${dialogCloseButton()}
       </div>
       <div class="dialog-body">
-        <p style="font-size:11px;line-height:1.7;color:#52627c">Your workspace changes remain saved in this browser. Return to the workspace, or open the resident app to continue as a patient.</p>
+        <p style="font-size:11px;line-height:1.7;color:#52627c">This demo keeps workspace changes in browser memory. Signing out returns you to the staff login screen.</p>
       </div>
       <div class="dialog-foot">
-        <a class="button button--secondary" href="../index.html">Open resident app</a>
-        <button class="button button--primary" type="button" data-close-dialog>Return to workspace</button>
+        <button class="button button--secondary" type="button" data-close-dialog>Cancel</button>
+        <button class="button button--primary" type="button" data-confirm-sign-out>Sign out</button>
       </div>
     `);
   }
@@ -1617,6 +1740,46 @@
       return;
     }
 
+    const loginRoleButton = target.closest('[data-login-role]');
+    if (loginRoleButton) {
+      state.loginRole = loginRoleButton.dataset.loginRole;
+      $$('[data-login-role]').forEach((button) => {
+        const active = button.dataset.loginRole === state.loginRole;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-selected', String(active));
+      });
+      const demoButton = $('[data-demo-staff-login]');
+      if (demoButton) {
+        demoButton.innerHTML = `${icon('check-circle')} Use demo ${escapeHtml(USERS[state.loginRole].role)} account`;
+      }
+      const hint = $('[data-login-hint]');
+      if (hint) {
+        hint.innerHTML = `Demo hint: any email and password works. This signs in as ${escapeHtml(USERS[state.loginRole].role)}. You can switch roles from the user menu after signing in.`;
+      }
+      return;
+    }
+
+    if (target.closest('[data-demo-staff-login]')) {
+      const form = $('form[data-form="staff-login"]');
+      if (!form) return;
+      form.email.value = USERS[state.loginRole].email;
+      form.password.value = 'bayugo2026';
+      form.requestSubmit();
+      return;
+    }
+
+    if (target.closest('[data-confirm-sign-out]')) {
+      state.authenticated = false;
+      state.pendingRoute = null;
+      writeSession(AUTH_KEY, null);
+      closeDialog();
+      closeMobileNav();
+      closePopovers();
+      if (window.location.hash === '#login') render();
+      else window.location.hash = '#login';
+      return;
+    }
+
     if (target.closest('[data-sign-out]')) {
       closePopovers();
       openSignedOutDialog();
@@ -1760,7 +1923,7 @@
     if (!form.matches('form[data-form]')) return;
     event.preventDefault();
 
-    if (!form.reportValidity()) return;
+    if (form.dataset.form !== 'staff-login' && !form.reportValidity()) return;
 
     switch (form.dataset.form) {
       case 'stock':
@@ -1774,6 +1937,9 @@
         break;
       case 'settings':
         submitSettingsForm(form);
+        break;
+      case 'staff-login':
+        submitStaffLogin(form);
         break;
       default:
         break;
@@ -1798,6 +1964,18 @@
 
   window.addEventListener('hashchange', () => {
     readRoute();
+
+    if (state.screen === 'app' && !state.authenticated) {
+      state.pendingRoute = { role: state.role, view: state.view };
+      window.location.replace('#login');
+      return;
+    }
+
+    if (state.screen === 'login' && state.authenticated) {
+      goToPendingRoute();
+      return;
+    }
+
     closeMobileNav();
     closePopovers();
     render();
@@ -1824,8 +2002,32 @@
     });
   }
 
+  function goToPendingRoute() {
+    const target = state.pendingRoute || { role: state.loginRole, view: 'data' };
+    state.pendingRoute = null;
+    state.role = target.role;
+    setRoute(target.role, target.view);
+  }
+
   function boot() {
     readRoute();
+
+    if (state.screen === 'login') {
+      if (state.authenticated) {
+        goToPendingRoute();
+        return;
+      }
+      normalizeRoute();
+      render();
+      return;
+    }
+
+    if (!state.authenticated) {
+      state.pendingRoute = { role: state.role, view: state.view };
+      window.location.replace('#login');
+      return;
+    }
+
     normalizeRoute();
     render();
   }

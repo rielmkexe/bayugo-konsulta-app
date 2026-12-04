@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -104,6 +104,10 @@
           <div class="splash__foot">
             <p class="splash__place">Barangay Bayugo Health Center</p>
             <button class="btn btn--light btn--block" type="button" data-nav="login">Get Started</button>
+            <button class="splash__staff" type="button" data-action="staff-login">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
+              Health center staff log in
+            </button>
             <p class="splash__hint">Resident app • Meycauayan, Bulacan</p>
           </div>
         </div>
@@ -143,6 +147,10 @@
           <button class="btn btn--ghost btn--block auth-demo" type="button" data-action="demo-login">
             <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
             Use demo account
+          </button>
+          <button class="auth-staff-link" type="button" data-action="staff-login">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
+            Health center staff? Log in to the workspace
           </button>
           <p class="auth-foot">Your health data is protected under RA 10173.</p>
         </div>
@@ -1262,6 +1270,6 @@
 ============================================================ -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

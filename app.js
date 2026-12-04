@@ -34,6 +34,31 @@
     .join('')
     .toUpperCase();
 
+  const splitFullName = (value) => {
+    const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return { first: '', middle: '', last: '' };
+    if (parts.length === 1) return { first: parts[0], middle: '', last: '' };
+    if (parts.length === 2) return { first: parts[0], middle: '', last: parts[1] };
+    return {
+      first: parts[0],
+      middle: parts.slice(1, -1).join(' '),
+      last: parts[parts.length - 1],
+    };
+  };
+
+  const ageFromBirthdate = (value) => {
+    if (!value) return '';
+    const birth = parseISO(value);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const beforeBirthday = today.getMonth() < birth.getMonth()
+      || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate());
+    if (beforeBirthday) age -= 1;
+    return age >= 0 ? String(age) : '';
+  };
+
+  const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
   const fmtLong = (value) => parseISO(value).toLocaleDateString('en-PH', {
     weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
   });
@@ -80,6 +105,210 @@
     { id: 'maintenance', name: 'Maintenance', desc: 'Hypertension and diabetes medicine supplies, etc', icon: 'pill' },
     { id: 'dental', name: 'Dental Care', desc: 'Basic dental check-ups, extraction, and oral health', icon: 'tooth' },
   ];
+
+  const SERVICE_FLOWS = {
+    general: {
+      tagline: 'Tell us how you’re feeling.',
+      step2: 'YOUR SYMPTOMS',
+      fields: [
+        {
+          type: 'checks',
+          name: 'symptoms',
+          label: 'Symptoms experiencing',
+          options: ['Fever', 'Cough', 'Colds', 'Headache', 'Body pain', 'Stomach pain', 'Dizziness', 'Others'],
+        },
+        { type: 'date', name: 'onsetDate', label: 'When did it start?' },
+        {
+          type: 'select',
+          name: 'medicalHistory',
+          label: 'Any medical history?',
+          options: ['None', 'Asthma', 'Diabetes', 'Hypertension', 'Drug/Food Allergies', 'Heart disease', 'Other'],
+        },
+      ],
+    },
+    maternal: {
+      tagline: 'Support for you and your baby.',
+      step2: 'YOUR HEALTH',
+      fields: [
+        { type: 'date', name: 'lmp', label: 'First day of last menstrual period (LMP)' },
+        {
+          type: 'radio',
+          name: 'firstPrenatal',
+          label: 'Is this your first prenatal visit?',
+          options: ['Yes', 'No'],
+        },
+        {
+          type: 'radio',
+          name: 'prenatalVitamins',
+          label: 'Are you currently taking prenatal vitamins?',
+          options: ['Yes', 'No'],
+        },
+        {
+          type: 'radio',
+          name: 'dangerSigns',
+          label: 'Are you experiencing vaginal bleeding, severe headache, blurred vision, or swelling?',
+          options: ['Yes', 'No'],
+        },
+      ],
+    },
+    vaccines: {
+      tagline: 'A little preparation for your next dose.',
+      step2: 'VACCINATION DETAILS',
+      fields: [
+        {
+          type: 'select',
+          name: 'vaccineType',
+          label: 'What type of vaccination?',
+          options: ['BCG', 'Hepatitis B', 'Pentavalent', 'OPV', 'Measles-Rubella (MR)', 'HPV', 'Influenza', 'COVID-19', 'Booster'],
+        },
+        {
+          type: 'radio',
+          name: 'activeIllness',
+          label: 'Any fever, cough, colds, or active illness today?',
+          options: ['Yes', 'No'],
+        },
+        {
+          type: 'radio',
+          name: 'vaccineAllergy',
+          label: 'Any allergic reactions to previous vaccines?',
+          options: ['Yes', 'No'],
+        },
+        {
+          type: 'radio',
+          name: 'doseNumber',
+          label: 'What dose number is the patient going to take?',
+          options: ['1st', '2nd', 'Booster'],
+        },
+      ],
+    },
+    'family-planning': {
+      tagline: 'Care that supports your choices.',
+      step2: 'YOUR HEALTH',
+      fields: [
+        {
+          type: 'radio',
+          name: 'contraceptives',
+          label: 'Currently using contraceptives?',
+          options: ['Yes', 'No'],
+        },
+        { type: 'date', name: 'lmp', label: 'First day of your last menstrual period' },
+        {
+          type: 'radio',
+          name: 'breastfeeding',
+          label: 'Currently breastfeeding a baby under 6 months old?',
+          options: ['Yes', 'No'],
+        },
+        {
+          type: 'radio',
+          name: 'healthHistory',
+          label: 'Have a history of high blood pressure, migraines, or smoking?',
+          options: ['Yes', 'No'],
+        },
+      ],
+    },
+    maintenance: {
+      tagline: 'Keep your ongoing care on track.',
+      step2: 'MEDICAL DETAILS',
+      fields: [
+        { type: 'text', name: 'medicine', label: 'Name of maintenance medicine', placeholder: 'Enter medicine name' },
+        { type: 'text', name: 'dosage', label: 'Dosage', placeholder: 'e.g. 5 mg' },
+        {
+          type: 'select',
+          name: 'frequency',
+          label: 'Frequency',
+          options: ['Once daily', 'Twice daily', 'Every 8 hours', 'Every 12 hours', 'As needed'],
+        },
+        { type: 'number', name: 'supply', label: 'How many do you have left?', placeholder: 'Enter number' },
+        { type: 'date', name: 'lastBP', label: 'When was your blood pressure last checked?' },
+        {
+          type: 'radio',
+          name: 'redFlags',
+          label: 'Experiencing dizziness, chest pain, shortness of breath, blurred vision, or numbness?',
+          options: ['Yes', 'No'],
+        },
+      ],
+    },
+    dental: {
+      tagline: 'Let’s get ready for your dental visit.',
+      step2: 'YOUR DENTAL HEALTH',
+      fields: [
+        {
+          type: 'select',
+          name: 'reason',
+          label: 'Reason for visit',
+          options: ['Routine Check-up', 'Cleaning', 'Toothache', 'Swelling', 'Tooth Extraction', 'Other'],
+        },
+        {
+          type: 'radio',
+          name: 'conditions',
+          label: 'Do you have any conditions like high blood pressure, diabetes, or a bleeding disorder?',
+          options: ['Yes', 'No'],
+        },
+        { type: 'radio', name: 'antibiotics', label: 'Taking antibiotics?', options: ['Yes', 'No'] },
+        { type: 'radio', name: 'anesthesiaAllergy', label: 'Are you allergic to anesthesia?', options: ['Yes', 'No'] },
+      ],
+    },
+  };
+
+  const MESSAGES = [
+    {
+      id: 'msg-1',
+      sender: 'Barangay Health Center',
+      role: 'Appointment Reminder',
+      type: 'clinic',
+      time: '12m ago',
+      subject: 'Your General Consultation is tomorrow',
+      preview: 'Your General Consultation is tomorrow at 9:00 AM in the morning. Please arrive 10 minutes early.',
+      body: 'Your General Consultation is scheduled for tomorrow at 9:00 AM. Please bring your health QR card and arrive 10 minutes early at the Barangay Bayugo Health Center.',
+    },
+    {
+      id: 'msg-2',
+      sender: 'Clinic Admin',
+      role: 'Barangay Health Center',
+      type: 'clinic',
+      time: '9:15 AM',
+      subject: 'Free Pediatric Vaccination Drive',
+      preview: 'Advisory: Free Pediatric Vaccination Drive on Nov 5. Bring your child’s vaccination card.',
+      body: 'The Barangay Bayugo Health Center will hold a free pediatric vaccination drive on November 5, 8:00 AM to 12:00 PM. Bring your child’s vaccination card and health QR.',
+    },
+    {
+      id: 'msg-3',
+      sender: 'Dr. Santos (BHW)',
+      role: 'Attending physician',
+      type: 'doctor',
+      time: '10:30 AM',
+      subject: 'Appointment Confirmed: Oct 26, 10:00 AM',
+      preview: 'Your appointment has been confirmed. Please proceed to the consultation room on time.',
+      body: 'Your appointment on October 26 at 10:00 AM has been confirmed. Please proceed to the general consultation room and present your QR code at the front desk.',
+    },
+    {
+      id: 'msg-4',
+      sender: 'Nurse Reyes',
+      role: 'Clinic nurse',
+      type: 'doctor',
+      time: 'Yesterday',
+      subject: 'Follow-up: Your medical certificate is ready',
+      preview: 'Your medical certificate is ready for pickup at the health center.',
+      body: 'Your medical certificate is now ready. You may pick it up at the records desk from Monday to Friday, 8:00 AM to 5:00 PM, or view it in Health Records.',
+    },
+    {
+      id: 'msg-5',
+      sender: 'Barangay Health Worker',
+      role: 'BHW',
+      type: 'bhw',
+      time: 'Mon',
+      subject: 'Reminder: Bring your QR Health Card',
+      preview: 'Please bring your QR Health Card for your scheduled visit this week.',
+      body: 'Reminder from your BHW: please bring your QR Health Card and a valid ID for your scheduled visit this week.',
+    },
+  ];
+
+  const DEFAULT_DEVICE = {
+    id: 'device-samsung',
+    name: 'Samsung (X1010)',
+    platform: 'Android • BayuGo-Konsulta app',
+    linkedAt: '8 Oct 2024, 9:31 PM',
+  };
 
   const ANNOUNCEMENTS = [
     {
@@ -361,6 +590,8 @@
     help: { title: 'Help & support', subtitle: 'We are here for you.' },
     invite: { title: 'Invitation pending', subtitle: 'Lloyd Salvacion • Spouse' },
     'cancel-appointment': { title: 'Cancel appointment', subtitle: 'This cannot be undone.' },
+    'change-password': { title: 'Change password', subtitle: 'Use at least 6 characters.' },
+    message: { title: 'Message', subtitle: '' },
   };
 
   /* ------------------------------------------------------------------ *
@@ -388,9 +619,24 @@
       profile: { ...DEFAULT_PROFILE },
       appointments: [seedAppointment()],
       pendingMembers: [],
+      dependents: [],
       customNotifications: [],
       read: [],
-      settings: { reminders: true, results: true, announcements: false },
+      readMessages: [],
+      settings: {
+        reminders: true,
+        results: true,
+        announcements: false,
+        push: true,
+        marketing: false,
+      },
+      auth: {
+        signedIn: false,
+        pin: '2468',
+        pinEnabled: true,
+        email: DEFAULT_PROFILE.email,
+      },
+      devices: [{ ...DEFAULT_DEVICE }],
     };
   }
 
@@ -405,10 +651,14 @@
         ...parsed,
         profile: { ...base.profile, ...(parsed.profile || {}) },
         settings: { ...base.settings, ...(parsed.settings || {}) },
+        auth: { ...base.auth, ...(parsed.auth || {}) },
         appointments: Array.isArray(parsed.appointments) ? parsed.appointments : base.appointments,
         pendingMembers: Array.isArray(parsed.pendingMembers) ? parsed.pendingMembers : [],
+        dependents: Array.isArray(parsed.dependents) ? parsed.dependents : [],
         customNotifications: Array.isArray(parsed.customNotifications) ? parsed.customNotifications : [],
         read: Array.isArray(parsed.read) ? parsed.read : [],
+        readMessages: Array.isArray(parsed.readMessages) ? parsed.readMessages : [],
+        devices: Array.isArray(parsed.devices) ? parsed.devices : base.devices,
       };
     } catch (error) {
       console.warn('Could not read saved data, starting fresh.', error);
@@ -465,16 +715,35 @@
    *  Transient UI state
    * ------------------------------------------------------------------ */
 
+  const AUTH_SCREENS = [
+    'splash', 'login', 'register', 'verify', 'personal-details', 'account-created',
+    'pin', 'pin-creation', 'forgot-pin',
+  ];
+
   const SCREENS = [
-    'home', 'notifications', 'qr', 'family', 'dependent', 'vaccination',
-    'history', 'services', 'book', 'records', 'appointments', 'profile',
+    ...AUTH_SCREENS,
+    'home', 'notifications', 'messages', 'qr', 'family', 'family-add', 'family-register',
+    'dependent', 'vaccination', 'history', 'services', 'book', 'records', 'appointments',
+    'profile', 'edit-profile', 'settings', 'manage-notifications', 'manage-device',
   ];
 
   const SCREEN_TITLES = {
+    splash: 'Welcome',
+    login: 'Log In',
+    register: 'Create Account',
+    verify: 'Verify Account',
+    'personal-details': 'Personal Details',
+    'account-created': 'Account Created',
+    pin: 'Enter MPIN',
+    'pin-creation': 'Create PIN',
+    'forgot-pin': 'Forgot PIN',
     home: 'Home',
     notifications: 'Notifications',
+    messages: 'Messages',
     qr: 'My Health QR',
     family: 'Family Tree',
+    'family-add': 'Add Family Member',
+    'family-register': 'Register Dependent',
     dependent: 'Dependent Details',
     vaccination: 'Vaccination Card',
     history: 'Medical History',
@@ -483,16 +752,24 @@
     records: 'Health Records',
     appointments: 'My Appointments',
     profile: 'My Profile',
+    'edit-profile': 'Edit My Profile',
+    settings: 'Settings',
+    'manage-notifications': 'Manage Notifications',
+    'manage-device': 'Manage Linked Device',
   };
 
   const HOME_ACTION_SCREENS = [
-    'qr', 'family', 'dependent', 'vaccination', 'history',
-    'records', 'appointments', 'profile', 'book',
+    'qr', 'family', 'family-add', 'family-register', 'dependent', 'vaccination', 'history',
+    'records', 'appointments', 'profile', 'book', 'messages', 'edit-profile', 'settings',
+    'manage-notifications', 'manage-device',
   ];
 
-  const FULLSCREEN_SCREENS = ['family', 'dependent', 'vaccination', 'history', 'book'];
+  const FULLSCREEN_SCREENS = [
+    'family', 'dependent', 'vaccination', 'history', 'book', 'messages', 'edit-profile',
+    'settings', 'manage-notifications', 'manage-device', 'family-add', 'family-register',
+  ];
 
-  let currentScreen = 'home';
+  let currentScreen = 'splash';
   let weekStart = startOfWeek(new Date());
   let selectedDate = todayISO();
   let announcementIndex = 0;
@@ -501,11 +778,20 @@
   let recordMember = 'katherine';
   let historyMember = 'luisa';
   let apptTab = 'upcoming';
-  let bookService = null;
-  let bookPatient = 'katherine';
   let pendingHomeDate = null;
   let toastTimer = null;
   let lastFocused = null;
+  let registrationDraft = { fullName: '', email: '', phone: '' };
+  let verifyTimer = null;
+  let verifySeconds = 50;
+  let pinBuffer = '';
+  let pinCreationReturn = 'settings';
+  let familyMode = 'adult';
+  let familyDraft = null;
+  let messageFilter = 'all';
+  let bookingDraft = null;
+  let bookingReviewed = false;
+  let bookingReturnScreen = 'services';
 
   /* ------------------------------------------------------------------ *
    *  Header / tabbar
@@ -560,30 +846,67 @@
       pendingHomeDate = null;
     }
 
+    const isAuth = AUTH_SCREENS.includes(screen);
     currentScreen = screen;
     $$('.screen').forEach((section) => {
       section.classList.toggle('is-active', section.dataset.screen === screen);
     });
 
-    app.classList.toggle('is-document', FULLSCREEN_SCREENS.includes(screen));
+    app.classList.toggle('is-auth', isAuth);
+    app.classList.toggle('is-document', !isAuth && FULLSCREEN_SCREENS.includes(screen));
 
+    if (screen === 'login') {
+      const form = $('[data-form="login"]');
+      if (form) {
+        $('[data-error="login"]', form).textContent = '';
+      }
+    }
+    if (screen === 'verify') {
+      const phone = $('#verifyPhone');
+      if (phone) phone.textContent = registrationDraft.phone || state.profile.phone || '09xx xxx xxxx';
+      startVerifyCountdown();
+    } else {
+      stopVerifyCountdown();
+    }
+    if (screen === 'personal-details') {
+      const form = $('[data-form="personal-details"]');
+      if (form && state.profile.birthdate) {
+        form.birthdate.value = state.profile.birthdate;
+      }
+    }
+    if (screen === 'pin') {
+      pinBuffer = '';
+      updatePinDots();
+      const error = $('#pinError');
+      if (error) error.textContent = '';
+    }
+    if (screen === 'pin-creation') {
+      const form = $('[data-form="pin-creation"]');
+      if (form) form.reset();
+    }
     if (screen === 'home') {
       renderHome();
       setGreeting();
     }
     if (screen === 'notifications') renderNotifications();
+    if (screen === 'messages') renderMessages();
     if (screen === 'qr') renderQr();
     if (screen === 'family') {
       renderFamily();
       requestAnimationFrame(() => requestAnimationFrame(drawTree));
     }
+    if (screen === 'family-add') renderFamilyAdd();
+    if (screen === 'family-register') renderFamilyRegister();
     if (screen === 'dependent') setDepTab('main');
-    if (screen === 'history') renderHistory(historyMember);
+    if (screen === 'history') renderHistory(options.member || historyMember);
     if (screen === 'services') renderServices();
     if (screen === 'book') prepareBook(options);
     if (screen === 'records') renderRecords();
     if (screen === 'appointments') renderAppointments();
     if (screen === 'profile') renderProfile();
+    if (screen === 'edit-profile') renderEditProfile();
+    if (screen === 'manage-notifications') renderNotificationSettings();
+    if (screen === 'manage-device') renderDevices();
 
     updateHeaderAction();
     updateTabbar();
@@ -596,6 +919,246 @@
     } else {
       history.replaceState({ screen }, '', `#${screen}`);
     }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Onboarding, login and PIN
+   * ------------------------------------------------------------------ */
+
+  function startVerifyCountdown() {
+    stopVerifyCountdown();
+    verifySeconds = 50;
+    const label = $('#resendTimer');
+    const tick = () => {
+      if (!label) return;
+      label.textContent = `00:${String(Math.max(0, verifySeconds)).padStart(2, '0')}`;
+      if (verifySeconds <= 0) {
+        clearInterval(verifyTimer);
+        verifyTimer = null;
+        const button = $('[data-action="resend-code"]');
+        if (button) button.disabled = false;
+      }
+      verifySeconds -= 1;
+    };
+    tick();
+    verifyTimer = setInterval(tick, 1000);
+  }
+
+  function stopVerifyCountdown() {
+    if (verifyTimer) {
+      clearInterval(verifyTimer);
+      verifyTimer = null;
+    }
+  }
+
+  function signInDemo() {
+    state.auth.signedIn = true;
+    saveState();
+    pinBuffer = '';
+    navigate('home');
+    showToast('Welcome back, Katherine!');
+  }
+
+  function handleLoginSubmit(form) {
+    const data = new FormData(form);
+    const identity = String(data.get('identity') || '').trim();
+    const password = String(data.get('password') || '');
+    const error = $('[data-error="login"]', form);
+    error.textContent = '';
+
+    if (!identity || !password) {
+      error.textContent = 'Please enter your email or mobile number and password.';
+      return;
+    }
+
+    state.auth.signedIn = true;
+    state.auth.email = identity;
+    saveState();
+
+    if (state.auth.pinEnabled && state.auth.pin) {
+      navigate('pin');
+      showToast('Enter your 4-digit MPIN to continue.');
+    } else {
+      navigate('home');
+      showToast('Welcome back to BayuGo-Konsulta!');
+    }
+  }
+
+  function handleRegisterSubmit(form) {
+    const data = new FormData(form);
+    const fullName = String(data.get('fullName') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const password = String(data.get('password') || '');
+    const confirm = String(data.get('confirm') || '');
+    const error = $('[data-error="register"]', form);
+    error.textContent = '';
+
+    if (fullName.length < 3) {
+      error.textContent = 'Please enter your full name.';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      error.textContent = 'Please enter a valid mobile number.';
+      return;
+    }
+    if (password.length < 6) {
+      error.textContent = 'Use at least 6 characters for your password.';
+      return;
+    }
+    if (password !== confirm) {
+      error.textContent = 'Your passwords do not match.';
+      return;
+    }
+
+    registrationDraft = { fullName, email, phone };
+    navigate('verify');
+  }
+
+  function handleVerifySubmit(form) {
+    const data = new FormData(form);
+    const code = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6']
+      .map((name) => String(data.get(name) || '').trim())
+      .join('');
+    const error = $('[data-error="verify"]', form);
+    error.textContent = '';
+
+    if (code.length !== 6) {
+      error.textContent = 'Enter the complete 6-digit verification code.';
+      return;
+    }
+
+    stopVerifyCountdown();
+    navigate('personal-details');
+  }
+
+  function handlePersonalDetailsSubmit(form) {
+    const data = new FormData(form);
+    const birthdate = String(data.get('birthdate') || '');
+    const municipality = String(data.get('municipality') || '');
+    const barangay = String(data.get('barangay') || '');
+    const address = String(data.get('address') || '').trim();
+    const sex = String(data.get('sex') || '');
+    const error = $('[data-error="details"]', form);
+    error.textContent = '';
+
+    if (!birthdate || !municipality || !barangay || !address || !sex) {
+      error.textContent = 'Please complete all your personal details.';
+      return;
+    }
+
+    const name = splitFullName(registrationDraft.fullName || displayName());
+    state.profile = {
+      ...state.profile,
+      ...name,
+      birthdate,
+      sex,
+      phone: registrationDraft.phone || state.profile.phone,
+      email: registrationDraft.email || state.profile.email,
+      address: `${address}, ${barangay}, ${municipality}`,
+    };
+    state.auth.email = state.profile.email;
+    state.auth.signedIn = true;
+    saveState();
+    renderProfile();
+    navigate('account-created');
+  }
+
+  function updatePinDots() {
+    $$('#pinDots span').forEach((dot, index) => {
+      dot.classList.toggle('is-filled', index < pinBuffer.length);
+    });
+  }
+
+  function verifyPin() {
+    const error = $('#pinError');
+    if (!error) return;
+    error.textContent = '';
+
+    if (pinBuffer.length !== 4) return;
+
+    if (pinBuffer === String(state.auth.pin || '2468')) {
+      state.auth.signedIn = true;
+      saveState();
+      pinBuffer = '';
+      updatePinDots();
+      navigate('home');
+      showToast('Welcome back to BayuGo-Konsulta!');
+    } else {
+      error.textContent = 'Incorrect PIN. Please try again.';
+      pinBuffer = '';
+      updatePinDots();
+      const dots = $('#pinDots');
+      if (dots) {
+        dots.classList.add('is-error');
+        setTimeout(() => dots.classList.remove('is-error'), 420);
+      }
+    }
+  }
+
+  function handlePinDigit(digit) {
+    if (currentScreen !== 'pin' || pinBuffer.length >= 4) return;
+    pinBuffer += String(digit);
+    updatePinDots();
+    const error = $('#pinError');
+    if (error) error.textContent = '';
+    if (pinBuffer.length === 4) setTimeout(verifyPin, 140);
+  }
+
+  function handlePinCreationSubmit(form) {
+    const data = new FormData(form);
+    const pin = String(data.get('pin') || '');
+    const confirm = String(data.get('confirm') || '');
+    const error = $('[data-error="pin"]', form);
+    error.textContent = '';
+
+    if (!/^\d{4}$/.test(pin)) {
+      error.textContent = 'Your PIN must be exactly 4 digits.';
+      return;
+    }
+    if (pin !== confirm) {
+      error.textContent = 'Your PINs do not match.';
+      return;
+    }
+
+    state.auth.pin = pin;
+    state.auth.pinEnabled = true;
+    const destination = pinCreationReturn;
+    if (destination !== 'login') state.auth.signedIn = true;
+    saveState();
+    form.reset();
+
+    pinCreationReturn = 'settings';
+    navigate(destination === 'login' ? 'login' : destination);
+    showToast('Your 4-digit PIN has been updated.');
+  }
+
+  function handleForgotPinSubmit(form) {
+    const data = new FormData(form);
+    const phone = String(data.get('phone') || '').replace(/\s/g, '');
+    const error = $('[data-error="forgot"]', form);
+    error.textContent = '';
+
+    if (phone.replace(/\D/g, '').length < 10) {
+      error.textContent = 'Enter your registered mobile number.';
+      return;
+    }
+
+    pinCreationReturn = 'login';
+    navigate('pin-creation');
+    showToast('A 6-digit OTP has been sent to your mobile number.');
+  }
+
+  function logout() {
+    state.auth.signedIn = false;
+    pinBuffer = '';
+    saveState();
+    navigate('splash');
+    showToast('You have been logged out.');
   }
 
   /* ------------------------------------------------------------------ *
@@ -761,6 +1324,78 @@
   }
 
   /* ------------------------------------------------------------------ *
+   *  Messages
+   * ------------------------------------------------------------------ */
+
+  function renderMessages() {
+    $$('#messageFilters [data-message-filter]').forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.messageFilter === messageFilter);
+    });
+
+    const items = MESSAGES.filter((message) => messageFilter === 'all' || message.type === messageFilter);
+    const list = $('#messageList');
+    if (!list) return;
+
+    if (!items.length) {
+      list.innerHTML = `
+        <div class="notif-empty">
+          <svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>
+          <h3>No messages yet</h3>
+          <p>Messages from the clinic and your health workers will appear here.</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = items.map((message) => {
+      const unread = !state.readMessages.includes(message.id);
+      return `
+        <button class="message-card ${unread ? 'is-unread' : ''}" type="button" data-message="${esc(message.id)}">
+          <span class="message-card__avatar">${esc(initials(message.sender))}</span>
+          <span class="message-card__body">
+            <span class="message-card__top">
+              <strong>${esc(message.sender)}</strong>
+              <time>${esc(message.time)}</time>
+            </span>
+            <span class="message-card__subject">${esc(message.subject)}</span>
+            <span class="message-card__preview">${esc(message.preview)}</span>
+          </span>
+          ${unread ? '<span class="message-card__dot" aria-label="Unread"></span>' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function openMessage(id) {
+    const message = MESSAGES.find((item) => item.id === id);
+    if (!message) return;
+
+    if (!state.readMessages.includes(id)) {
+      state.readMessages.push(id);
+      saveState();
+      renderMessages();
+    }
+
+    openSheet('message', {
+      title: message.sender,
+      subtitle: `${message.role} • ${message.time}`,
+      body: `
+        <div class="message-sheet">
+          <p class="message-sheet__subject">${esc(message.subject)}</p>
+          <p class="sheet-text">${esc(message.body)}</p>
+          <div class="sheet-kv message-sheet__meta">
+            <div>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+              <div><strong>Barangay Bayugo Health Center</strong><small>Official message</small></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn--primary sheet-cta" type="button" data-close-sheet>Close</button>
+      `,
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
    *  QR
    * ------------------------------------------------------------------ */
 
@@ -811,11 +1446,22 @@
           <span class="tree-card__action">Dependent records ›</span>
         </button>
       </div>
+
+      ${state.dependents.map((dependent) => `
+        <div class="tree-row tree-row--single">
+          <button class="tree-card" type="button" data-dependent="${esc(dependent.id)}" aria-label="View ${esc(dependent.name)}’s dependent records">
+            <span class="tree-card__label">${esc(dependent.relationship)}</span>
+            <span class="tree-card__name">${esc(dependent.name)}</span>
+            <span class="tree-card__action">Dependent records ›</span>
+          </button>
+        </div>
+      `).join('')}
     `;
 
+    const totalMembers = 4 + state.dependents.length;
     $('#familyMeta').textContent = state.pendingMembers.length
-      ? `4 members • ${state.pendingMembers.length} pending invitation${state.pendingMembers.length > 1 ? 's' : ''}`
-      : '4 members • Family Data';
+      ? `${totalMembers} members • ${state.pendingMembers.length} pending invitation${state.pendingMembers.length > 1 ? 's' : ''}`
+      : `${totalMembers} members • Family Data`;
 
     renderPendingMembers();
     requestAnimationFrame(() => requestAnimationFrame(drawTree));
@@ -966,132 +1612,452 @@
    * ------------------------------------------------------------------ */
 
   function prepareBook(options = {}) {
-    if (options.reset !== false) {
-      resetBookForm(options.service || null);
-    } else if (options.service) {
-      bookService = options.service;
-      renderServicePicker();
+    const requested = SERVICES.find((service) => service.id === options.service);
+    const service = requested || SERVICES[0];
+    const age = ageFromBirthdate(state.profile.birthdate);
+
+    bookingDraft = {
+      serviceId: service.id,
+      step: 1,
+      bookingFor: 'myself',
+      fullName: displayName(),
+      relationship: '',
+      ageYears: age || '',
+      ageMonths: '0',
+      sex: state.profile.sex || 'Female',
+      assistance: [],
+      date: tomorrowISO(),
+      time: '10:00 AM',
+      notes: '',
+      details: {},
+    };
+    bookingReviewed = false;
+    bookingReturnScreen = options.returnTo || 'services';
+
+    const wizard = $('#bookWizard');
+    const success = $('#bookSuccess');
+    if (wizard) wizard.hidden = false;
+    if (success) success.hidden = true;
+    renderBooking();
+  }
+
+  function bookingService() {
+    return SERVICES.find((service) => service.id === (bookingDraft && bookingDraft.serviceId)) || SERVICES[0];
+  }
+
+  function bookingFlow() {
+    return SERVICE_FLOWS[bookingService().id] || SERVICE_FLOWS.general;
+  }
+
+  function bookingField(field) {
+    const value = bookingDraft.details[field.name];
+    const name = esc(field.name);
+    const label = esc(field.label);
+
+    if (field.type === 'checks') {
+      const selected = Array.isArray(value) ? value : [];
+      return `
+        <div class="field">
+          <span>${label}</span>
+          <div class="check-grid">
+            ${field.options.map((option) => `
+              <label class="check">
+                <input type="checkbox" name="${name}" value="${esc(option)}" ${selected.includes(option) ? 'checked' : ''}>
+                <span>${esc(option)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
     }
 
-    $('#bookFormWrap').hidden = false;
-    $('#bookSuccess').hidden = true;
+    if (field.type === 'radio') {
+      const current = value || 'No';
+      return `
+        <div class="field">
+          <span>${label}</span>
+          <div class="choice-row">
+            ${field.options.map((option) => `
+              <label class="choice">
+                <input type="radio" name="${name}" value="${esc(option)}" ${current === option ? 'checked' : ''}>
+                <span>${esc(option)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
 
-    const dateInput = $('#bookDate');
-    dateInput.min = todayISO();
-    if (!dateInput.value || dateInput.value < todayISO()) dateInput.value = tomorrowISO();
+    if (field.type === 'select') {
+      return `
+        <label class="field">
+          <span>${label}</span>
+          <select name="${name}">
+            <option value="">Select</option>
+            ${field.options.map((option) => `
+              <option ${value === option ? 'selected' : ''}>${esc(option)}</option>
+            `).join('')}
+          </select>
+        </label>
+      `;
+    }
 
-    renderServicePicker();
-    renderPatientPicker();
+    if (field.type === 'date') {
+      return `
+        <label class="field">
+          <span>${label}</span>
+          <input type="date" name="${name}" value="${esc(value || '')}" max="${todayISO()}">
+        </label>
+      `;
+    }
+
+    if (field.type === 'number') {
+      return `
+        <label class="field">
+          <span>${label}</span>
+          <input type="number" name="${name}" min="0" value="${esc(value || '')}" placeholder="${esc(field.placeholder || '')}">
+        </label>
+      `;
+    }
+
+    return `
+      <label class="field">
+        <span>${label}</span>
+        <input type="text" name="${name}" value="${esc(value || '')}" placeholder="${esc(field.placeholder || '')}">
+      </label>
+    `;
   }
 
-  function resetBookForm(serviceId = null) {
-    const form = $('#bookForm');
-    form.reset();
-    bookService = serviceId;
-    bookPatient = 'katherine';
-    $$('[data-error]', form).forEach((error) => { error.textContent = ''; });
-    $('#bookDate').value = tomorrowISO();
-    $('#bookTime').value = '9:00 AM';
-    $('#bookFormWrap').hidden = false;
-    $('#bookSuccess').hidden = true;
-  }
-
-  function renderServicePicker() {
-    const wrap = $('#servicePicker');
-    if (!wrap) return;
-    wrap.innerHTML = SERVICES.map((service) => `
-      <button class="service-option ${bookService === service.id ? 'is-active' : ''}"
-        type="button" data-pick-service="${service.id}"
-        aria-pressed="${bookService === service.id}">
-        <svg class="icon" aria-hidden="true"><use href="#i-${service.icon}"/></svg>
-        <span>${esc(service.name)}</span>
-      </button>
-    `).join('');
-  }
-
-  function renderPatientPicker() {
-    const wrap = $('#patientPicker');
-    if (!wrap) return;
-    const patients = [
-      { id: 'katherine', label: 'Katherine (You)' },
-      { id: 'kiel', label: 'Kiel (Dependent)' },
-    ];
-    wrap.innerHTML = patients.map((patient) => `
-      <button class="patient-option ${bookPatient === patient.id ? 'is-active' : ''}"
-        type="button" data-pick-patient="${patient.id}"
-        aria-pressed="${bookPatient === patient.id}">
-        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
-        <span>${esc(patient.label)}</span>
-      </button>
-    `).join('');
-  }
-
-  function handleBookSubmit(event) {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-    const date = $('#bookDate').value;
-    const time = $('#bookTime').value;
-    const consent = $('#bookConsent').checked;
-    const notes = $('#bookNotes').value.trim();
-    const symptoms = $$('input[name="symptom"]:checked').map((input) => input.value);
-    const errors = {
-      service: $('[data-error="service"]', form),
-      form: $('[data-error="form"]', form),
-    };
-
-    errors.service.textContent = '';
-    errors.form.textContent = '';
-
-    if (!bookService) {
-      errors.service.textContent = 'Please choose the health service you need.';
+  function renderBooking() {
+    if (!bookingDraft) {
+      prepareBook();
       return;
     }
+
+    const wizard = $('#bookWizard');
+    if (!wizard) return;
+    const service = bookingService();
+    const flow = bookingFlow();
+    const title = $('#bookTitle');
+    if (title) title.textContent = 'BOOK APPOINTMENT';
+    wizard.hidden = false;
+    $('#bookSuccess').hidden = true;
+
+    if (bookingReviewed) {
+      renderBookingReview();
+      return;
+    }
+
+    const step = bookingDraft.step || 1;
+    if (step === 1) {
+      const relationHidden = bookingDraft.bookingFor === 'myself' ? 'hidden' : '';
+      wizard.innerHTML = `
+        <div class="booking-progress" aria-label="Step 1 of 2">
+          <span class="is-active">01 / PATIENT DETAILS</span>
+          <span>02 / ${esc(flow.step2)}</span>
+        </div>
+
+        <div class="booking-hero">
+          <span class="booking-hero__service">${esc(service.name)}</span>
+          <h2>${esc(flow.tagline)}</h2>
+          <p>${esc(service.desc)}</p>
+          <button class="link-btn" type="button" data-nav="services">Change service</button>
+        </div>
+
+        <form class="form" data-form="booking-patient" novalidate>
+          <span class="booking-step-label">01 / PATIENT DETAILS</span>
+          <div class="booking-patient-card">
+            <div class="field">
+              <span>Who are you booking for?</span>
+              <div class="choice-cards">
+                <label class="choice-card">
+                  <input type="radio" name="bookingFor" value="myself" ${bookingDraft.bookingFor === 'myself' ? 'checked' : ''}>
+                  <strong>Myself</strong>
+                  <small>${esc(displayName())}</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="bookingFor" value="other" ${bookingDraft.bookingFor === 'other' ? 'checked' : ''}>
+                  <strong>Someone else</strong>
+                  <small>A family member or dependent</small>
+                </label>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Full name <em>Surname, First Name</em></span>
+              <input name="fullName" type="text" value="${esc(bookingDraft.fullName || '')}" required>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Age</span>
+                <div class="age-row">
+                  <input name="ageYears" type="number" min="0" max="120" value="${esc(bookingDraft.ageYears || '')}" placeholder="0" aria-label="Age in years">
+                  <small>Years</small>
+                  <input name="ageMonths" type="number" min="0" max="11" value="${esc(bookingDraft.ageMonths || '0')}" placeholder="0" aria-label="Age in months">
+                  <small>Months</small>
+                </div>
+              </label>
+              <label class="field">
+                <span>Sex</span>
+                <select name="sex">
+                  <option ${bookingDraft.sex === 'Female' ? 'selected' : ''}>Female</option>
+                  <option ${bookingDraft.sex === 'Male' ? 'selected' : ''}>Male</option>
+                  <option ${bookingDraft.sex === 'Prefer not to say' ? 'selected' : ''}>Prefer not to say</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field" id="bookingRelationField" ${relationHidden}>
+              <span>Relation to the patient</span>
+              <input name="relationship" type="text" value="${esc(bookingDraft.relationship || '')}" placeholder="e.g. Mother, Spouse, Guardian">
+            </label>
+
+            <div class="field">
+              <span>Do you need special assistance?</span>
+              <div class="check-grid">
+                ${['Pregnant', 'Person with Disability', 'Senior Citizen'].map((option) => `
+                  <label class="check">
+                    <input type="checkbox" name="assistance" value="${option}" ${bookingDraft.assistance.includes(option) ? 'checked' : ''}>
+                    <span>${option}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <p class="field-help">We use these details to prepare the right health worker and assistance for your visit.</p>
+            <p class="field-error" data-error="booking-patient"></p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Continue to ${esc(flow.step2.toLowerCase())}</button>
+        </form>
+      `;
+      appMain.scrollTop = 0;
+      return;
+    }
+
+    wizard.innerHTML = `
+      <div class="booking-progress" aria-label="Step 2 of 2">
+        <span>01 / PATIENT DETAILS</span>
+        <span class="is-active">02 / ${esc(flow.step2)}</span>
+      </div>
+
+      <div class="booking-hero">
+        <span class="booking-hero__service">${esc(service.name)}</span>
+        <h2>${esc(flow.tagline)}</h2>
+        <p>Tell us what the health worker should know before your visit.</p>
+      </div>
+
+      <form class="form" data-form="booking-details" novalidate>
+        <span class="booking-step-label">02 / ${esc(flow.step2)}</span>
+        <div class="booking-patient-card">
+          ${flow.fields.map(bookingField).join('')}
+
+          <div class="field-row">
+            <label class="field">
+              <span>Preferred date</span>
+              <input type="date" name="date" value="${esc(bookingDraft.date || tomorrowISO())}" min="${todayISO()}" required>
+            </label>
+            <label class="field">
+              <span>Preferred time</span>
+              <select name="time">
+                ${['8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM'].map((time) => `
+                  <option ${bookingDraft.time === time ? 'selected' : ''}>${time}</option>
+                `).join('')}
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Notes for the health worker (optional)</span>
+            <textarea name="notes" rows="3" placeholder="Tell us anything else we should know…">${esc(bookingDraft.notes || '')}</textarea>
+          </label>
+
+          <p class="field-error" data-error="booking-details"></p>
+        </div>
+
+        <div class="booking-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>Your appointment is not booked yet. Review your details before continuing.</span>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">Review details</button>
+      </form>
+    `;
+    appMain.scrollTop = 0;
+  }
+
+  function detailValue(field, value) {
+    if (Array.isArray(value)) return value.length ? value.join(', ') : '—';
+    if (!value) return '—';
+    if (field.type === 'date') return fmtLong(value);
+    return String(value);
+  }
+
+  function renderBookingReview() {
+    const wizard = $('#bookWizard');
+    if (!wizard) return;
+    const service = bookingService();
+    const flow = bookingFlow();
+    const ageText = [bookingDraft.ageYears && `${bookingDraft.ageYears} yrs`, bookingDraft.ageMonths && `${bookingDraft.ageMonths} mos`]
+      .filter(Boolean)
+      .join(' ') || '—';
+    const detailRows = flow.fields
+      .map((field) => ({ label: field.label, value: detailValue(field, bookingDraft.details[field.name]) }))
+      .filter((row) => row.value !== '—');
+
+    wizard.innerHTML = `
+      <div class="booking-progress" aria-label="Review details">
+        <span>01 / PATIENT DETAILS</span>
+        <span class="is-active">02 / REVIEW</span>
+      </div>
+
+      <div class="booking-hero">
+        <span class="booking-hero__service">${esc(service.name)}</span>
+        <h2>Review your details before continuing.</h2>
+        <p>Please check the information below. You can go back and edit it before booking.</p>
+      </div>
+
+      <div class="review-summary">
+        <div class="review-summary__row"><span>Service</span><strong>${esc(service.name)}</strong></div>
+        <div class="review-summary__row"><span>Patient</span><strong>${esc(bookingDraft.fullName)}</strong></div>
+        <div class="review-summary__row"><span>Booking for</span><strong>${bookingDraft.bookingFor === 'myself' ? 'Myself' : esc(bookingDraft.relationship || 'Someone else')}</strong></div>
+        <div class="review-summary__row"><span>Age / Sex</span><strong>${esc(ageText)} • ${esc(bookingDraft.sex)}</strong></div>
+        <div class="review-summary__row"><span>Schedule</span><strong>${esc(fmtLong(bookingDraft.date))} • ${esc(bookingDraft.time)}</strong></div>
+        <div class="review-summary__row"><span>Assistance</span><strong>${bookingDraft.assistance.length ? esc(bookingDraft.assistance.join(', ')) : 'None'}</strong></div>
+      </div>
+
+      ${detailRows.length ? `
+        <div class="review-details">
+          <h3>${esc(flow.step2)}</h3>
+          <ul>
+            ${detailRows.map((row) => `<li><strong>${esc(row.label)}:</strong> ${esc(row.value)}</li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
+
+      <div class="booking-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Your appointment is not booked yet.</span>
+      </div>
+
+      <form class="form" data-form="booking-confirm" novalidate>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>I consent to the collection and processing of my health information by Barangay Bayugo Health Center under the Data Privacy Act of 2012 (RA 10173).</span>
+        </label>
+        <p class="field-error" data-error="booking-confirm"></p>
+        <button class="btn btn--primary btn--block" type="submit">Confirm appointment</button>
+        <button class="btn btn--ghost btn--block" type="button" data-action="book-edit">Edit details</button>
+      </form>
+    `;
+    appMain.scrollTop = 0;
+  }
+
+  function handleBookingPatient(form) {
+    const data = new FormData(form);
+    const bookingFor = String(data.get('bookingFor') || 'myself');
+    const fullName = String(data.get('fullName') || '').trim();
+    const relationship = String(data.get('relationship') || '').trim();
+    const error = $('[data-error="booking-patient"]', form);
+    error.textContent = '';
+
+    if (!fullName) {
+      error.textContent = 'Please enter the patient’s full name.';
+      return;
+    }
+    if (bookingFor === 'other' && !relationship) {
+      error.textContent = 'Please tell us your relationship to the patient.';
+      return;
+    }
+
+    bookingDraft = {
+      ...bookingDraft,
+      bookingFor,
+      fullName,
+      relationship: bookingFor === 'myself' ? 'Self' : relationship,
+      ageYears: String(data.get('ageYears') || ''),
+      ageMonths: String(data.get('ageMonths') || '0'),
+      sex: String(data.get('sex') || 'Female'),
+      assistance: data.getAll('assistance').map(String),
+      step: 2,
+    };
+    bookingReviewed = false;
+    renderBooking();
+  }
+
+  function handleBookingDetails(form) {
+    const data = new FormData(form);
+    const flow = bookingFlow();
+    const details = {};
+    flow.fields.forEach((field) => {
+      details[field.name] = field.type === 'checks'
+        ? data.getAll(field.name).map(String)
+        : String(data.get(field.name) || '').trim();
+    });
+
+    const date = String(data.get('date') || '');
+    const time = String(data.get('time') || '');
+    const error = $('[data-error="booking-details"]', form);
+    error.textContent = '';
 
     if (!date || date < todayISO()) {
-      errors.form.textContent = 'Please choose today or a future date.';
+      error.textContent = 'Please choose today or a future date.';
+      return;
+    }
+    if (!time) {
+      error.textContent = 'Please choose a time slot.';
       return;
     }
 
-    if (!time) {
-      errors.form.textContent = 'Please choose a time slot.';
-      return;
-    }
+    bookingDraft = {
+      ...bookingDraft,
+      date,
+      time,
+      notes: String(data.get('notes') || '').trim(),
+      details,
+    };
+    bookingReviewed = true;
+    renderBookingReview();
+  }
+
+  function confirmBooking(form) {
+    const data = new FormData(form);
+    const consent = data.get('consent');
+    const error = $('[data-error="booking-confirm"]', form);
+    error.textContent = '';
 
     if (!consent) {
-      errors.form.textContent = 'Please give your consent to process your health information.';
+      error.textContent = 'Please give your consent to process your health information.';
       return;
     }
 
+    const service = bookingService();
     const duplicate = state.appointments.find((appointment) => (
       appointment.status !== 'Cancelled'
-      && appointment.date === date
-      && appointment.time === time
-      && appointment.patientId === bookPatient
+      && appointment.date === bookingDraft.date
+      && appointment.time === bookingDraft.time
+      && appointment.patient === bookingDraft.fullName
     ));
 
     if (duplicate) {
-      errors.form.textContent = 'There is already an appointment for this patient at that time.';
+      error.textContent = 'There is already an appointment for this patient at that time.';
       return;
     }
-
-    const service = SERVICES.find((item) => item.id === bookService);
-    const patient = bookPatient === 'kiel'
-      ? { id: 'kiel', name: 'Kiel Salvacion' }
-      : { id: 'katherine', name: displayName() };
 
     const appointment = {
       id: `appt-${Date.now()}`,
       serviceId: service.id,
       service: service.name,
-      patient: patient.name,
-      patientId: patient.id,
-      date,
-      time,
+      patient: bookingDraft.fullName,
+      patientId: bookingDraft.bookingFor === 'myself' ? 'katherine' : 'dependent',
+      date: bookingDraft.date,
+      time: bookingDraft.time,
       status: 'Confirmed',
       ref: `BK-${String(new Date().getFullYear()).slice(-2)}${pad(new Date().getMonth() + 1)}-${String(Math.floor(1000 + Math.random() * 9000))}`,
-      symptoms,
-      notes,
+      symptoms: bookingDraft.details.symptoms || [],
+      notes: bookingDraft.notes,
+      details: bookingDraft.details,
     };
 
     state.appointments.push(appointment);
@@ -1099,7 +2065,7 @@
       id: `notif-${appointment.id}`,
       type: 'appointment',
       title: 'Appointment confirmed',
-      body: `Your ${service.name} is scheduled on ${fmtLong(date)} at ${time}.`,
+      body: `Your ${service.name} is scheduled on ${fmtLong(bookingDraft.date)} at ${bookingDraft.time}.`,
       time: 'Just now',
       icon: 'bell',
     });
@@ -1120,7 +2086,7 @@
     $('#successQr').src = appointment.patientId === 'kiel' ? 'assets/qr-kiel.svg' : 'assets/qr-katherine.svg';
     $('#successQr').alt = `Health check-in QR code for ${appointment.patient}`;
 
-    $('#bookFormWrap').hidden = true;
+    $('#bookWizard').hidden = true;
     $('#bookSuccess').hidden = false;
     appMain.scrollTop = 0;
     pendingHomeDate = appointment.date;
@@ -1356,7 +2322,7 @@
     const avatar = $('.profile-card .avatar');
     if (avatar) avatar.textContent = initials(name);
 
-    $('#statFamily').textContent = String(4 + state.pendingMembers.length);
+    $('#statFamily').textContent = String(4 + state.dependents.length + state.pendingMembers.length);
     $('#statRecords').textContent = String((RECORDS.katherine || []).length);
     $('#statAppointments').textContent = String(
       state.appointments.filter((appointment) => appointment.status !== 'Cancelled').length,
@@ -1366,12 +2332,276 @@
     if (homeAvatar) homeAvatar.setAttribute('aria-label', `${name} profile`);
   }
 
+  function renderEditProfile() {
+    const p = state.profile;
+    const name = displayName();
+    const fullName = $('#editFullName');
+    const birthdate = $('#editBirthdate');
+    const phone = $('#editPhone');
+    const email = $('#editEmail');
+    const address = $('#editAddress');
+    const sex = $('#editSex');
+    const avatar = $('#editAvatar');
+    const display = $('#editDisplayName');
+
+    if (fullName) fullName.value = name;
+    if (birthdate) birthdate.value = p.birthdate || '';
+    if (phone) phone.value = p.phone || '';
+    if (email) email.value = p.email || '';
+    if (address) address.value = p.address || '';
+    if (sex) sex.value = p.sex || 'Female';
+    if (avatar) avatar.textContent = initials(name);
+    if (display) display.textContent = name;
+  }
+
+  function renderNotificationSettings() {
+    $$('[data-setting]').forEach((input) => {
+      if (input.closest('[data-screen="manage-notifications"]')) {
+        input.checked = Boolean(state.settings[input.dataset.setting]);
+      }
+    });
+  }
+
+  function renderDevices() {
+    const list = $('#deviceList');
+    if (!list) return;
+
+    if (!state.devices.length) {
+      list.innerHTML = `
+        <div class="device-empty">
+          <svg class="icon" aria-hidden="true"><use href="#i-device"/></svg>
+          <p>No device is currently linked.</p>
+          <button class="btn btn--ghost btn--block" type="button" data-action="link-device">Link this device</button>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = state.devices.map((device) => `
+      <article class="device-card">
+        <span class="device-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg></span>
+        <div>
+          <h3>${esc(device.name)}</h3>
+          <p>${esc(device.platform)}</p>
+          <p>Date linked: ${esc(device.linkedAt)}</p>
+        </div>
+        <div class="device-card__actions">
+          <span class="badge badge--green">Active</span>
+          <button class="device-card__remove" type="button" data-action="remove-device" data-id="${esc(device.id)}">Remove</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderFamilyAdd() {
+    $$('[data-family-mode]').forEach((button) => {
+      const active = button.dataset.familyMode === familyMode;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+
+    const submit = $('#familyAddSubmit');
+    const help = $('#familyModeHelp');
+    const emailField = $('#familyEmailField');
+    if (submit) submit.textContent = familyMode === 'adult' ? 'Send Invitation' : 'Continue';
+    if (help) {
+      help.textContent = familyMode === 'adult'
+        ? 'You send an invitation to their email. They accept and choose what to share. Their shared history appears in Family Tree.'
+        : 'Add the child’s basic details now. Their records will be managed by you as their parent or guardian.';
+    }
+    if (emailField) emailField.hidden = familyMode !== 'adult';
+
+    if (familyDraft) {
+      const form = $('[data-form="family-add"]');
+      if (form) {
+        if (form.name) form.name.value = familyDraft.name || '';
+        if (form.relationship) form.relationship.value = familyDraft.relationship || 'Brother';
+        if (form.email) form.email.value = familyDraft.email || '';
+      }
+    }
+  }
+
+  function renderFamilyRegister() {
+    const form = $('[data-form="family-register"]');
+    if (!form) return;
+    if (familyDraft) {
+      if (form.name) form.name.value = familyDraft.name || '';
+      if (form.relationship) form.relationship.value = familyDraft.relationship || 'Son';
+      if (form.email) form.email.value = familyDraft.email || '';
+    }
+  }
+
+  function handleEditProfile(form) {
+    const data = new FormData(form);
+    const fullName = String(data.get('fullName') || '').trim();
+    const birthdate = String(data.get('birthdate') || '');
+    const phone = String(data.get('phone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const address = String(data.get('address') || '').trim();
+    const sex = String(data.get('sex') || 'Female');
+    const error = $('[data-error="edit-profile"]', form);
+    error.textContent = '';
+
+    if (fullName.length < 3) {
+      error.textContent = 'Please enter your full name.';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      error.textContent = 'Please enter a valid mobile number.';
+      return;
+    }
+
+    state.profile = {
+      ...state.profile,
+      ...splitFullName(fullName),
+      birthdate,
+      phone,
+      email,
+      address,
+      sex,
+    };
+    state.auth.email = email;
+    saveState();
+    renderProfile();
+    renderHome();
+    renderQr();
+    navigate('profile');
+    showToast('Your profile has been updated.');
+  }
+
+  function handleFamilyAdd(form) {
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const relationship = String(data.get('relationship') || 'Brother');
+    const email = String(data.get('email') || '').trim();
+    const error = $('[data-error="family-add"]', form);
+    error.textContent = '';
+
+    if (name.length < 3) {
+      error.textContent = 'Please enter their full name.';
+      return;
+    }
+
+    familyDraft = { name, relationship, email };
+
+    if (familyMode === 'dependent') {
+      navigate('family-register');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error.textContent = 'Please enter a valid email address for the invitation.';
+      return;
+    }
+
+    state.pendingMembers.push({
+      id: `pending-${Date.now()}`,
+      name,
+      relationship,
+      email,
+      birthdate: '',
+      invitedAt: new Date().toISOString(),
+    });
+    saveState();
+    familyDraft = null;
+    renderPendingMembers();
+    renderFamily();
+    navigate('family');
+    showToast(`Invitation sent to ${name}.`);
+  }
+
+  function handleFamilyRegister(form) {
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const relationship = String(data.get('relationship') || 'Son');
+    const birthdate = String(data.get('birthdate') || '');
+    const sex = String(data.get('sex') || 'Male');
+    const email = String(data.get('email') || '').trim();
+    const consent = data.get('consent');
+    const error = $('[data-error="family-register"]', form);
+    error.textContent = '';
+
+    if (name.length < 3) {
+      error.textContent = 'Please enter the dependent’s full name.';
+      return;
+    }
+    if (!birthdate) {
+      error.textContent = 'Please enter the dependent’s date of birth.';
+      return;
+    }
+    if (!consent) {
+      error.textContent = 'Please confirm that you are the parent or legal guardian.';
+      return;
+    }
+
+    state.dependents.push({
+      id: `dependent-${Date.now()}`,
+      name,
+      relationship,
+      birthdate,
+      age: ageFromBirthdate(birthdate),
+      sex,
+      email,
+      addedAt: new Date().toISOString(),
+    });
+    saveState();
+    familyDraft = null;
+    renderFamily();
+    navigate('family');
+    showToast(`${name} has been added to your family.`);
+  }
+
+  function removeDevice(id) {
+    state.devices = state.devices.filter((device) => device.id !== id);
+    saveState();
+    renderDevices();
+    showToast('Linked device removed.');
+  }
+
+  function linkDevice() {
+    state.devices = [{ ...DEFAULT_DEVICE, linkedAt: new Date().toLocaleString('en-PH') }];
+    saveState();
+    renderDevices();
+    showToast('This device is now linked to your account.');
+  }
+
+  function bookBack() {
+    if (bookingReviewed) {
+      bookingReviewed = false;
+      renderBooking();
+      return;
+    }
+    if (bookingDraft && bookingDraft.step === 2) {
+      bookingDraft.step = 1;
+      renderBooking();
+      return;
+    }
+    navigate(bookingReturnScreen === 'home' ? 'home' : 'services');
+  }
+
+  function bookEdit() {
+    bookingReviewed = false;
+    if (bookingDraft) bookingDraft.step = 2;
+    renderBooking();
+  }
+
+  function focusField(id) {
+    const field = document.getElementById(id);
+    if (!field) return;
+    field.focus({ preventScroll: false });
+    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   /* ------------------------------------------------------------------ *
    *  Sheets
    * ------------------------------------------------------------------ */
 
   function sheetContent(type, payload = {}) {
-    if (type === 'notification') {
+    if (type === 'notification' || type === 'message') {
       return {
         title: payload.title || 'Notification',
         subtitle: payload.subtitle || '',
@@ -1512,6 +2742,33 @@
             <label class="switch"><input type="checkbox" data-setting="announcements" ${s.announcements ? 'checked' : ''}><span></span></label>
           </div>
           <p class="field-help" style="margin-top:10px">Critical appointment updates are always sent for your safety.</p>
+        `,
+      };
+    }
+
+    if (type === 'change-password') {
+      return {
+        ...SHEET_TITLES['change-password'],
+        body: `
+          <form class="sheet-form" data-form="change-password" novalidate>
+            <label class="field">
+              <span>Current password</span>
+              <input name="current" type="password" autocomplete="current-password" placeholder="Enter current password" required>
+            </label>
+            <label class="field">
+              <span>New password</span>
+              <input name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" required>
+            </label>
+            <label class="field">
+              <span>Confirm new password</span>
+              <input name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password" required>
+            </label>
+            <p class="field-error" data-error="password"></p>
+            <div class="sheet-actions">
+              <button class="btn btn--ghost" type="button" data-close-sheet>Cancel</button>
+              <button class="btn btn--primary" type="submit">Update password</button>
+            </div>
+          </form>
         `,
       };
     }
@@ -1743,6 +3000,52 @@
       case 'download-data':
         downloadData();
         break;
+      case 'demo-login':
+        signInDemo();
+        break;
+      case 'enter-app':
+        state.auth.signedIn = true;
+        saveState();
+        navigate('home');
+        break;
+      case 'resend-code':
+        startVerifyCountdown();
+        element.disabled = true;
+        showToast('A new 6-digit code has been sent.');
+        break;
+      case 'use-demo-pin':
+        pinBuffer = '';
+        updatePinDots();
+        showToast('Demo PIN is 2468.');
+        break;
+      case 'pin-backspace':
+        pinBuffer = pinBuffer.slice(0, -1);
+        updatePinDots();
+        break;
+      case 'skip-pin':
+        state.auth.signedIn = true;
+        saveState();
+        navigate('home');
+        showToast('PIN skipped for this demo session.');
+        break;
+      case 'logout':
+        logout();
+        break;
+      case 'book-back':
+        bookBack();
+        break;
+      case 'book-edit':
+        bookEdit();
+        break;
+      case 'focus-field':
+        focusField(element.dataset.field);
+        break;
+      case 'remove-device':
+        removeDevice(element.dataset.id);
+        break;
+      case 'link-device':
+        linkDevice();
+        break;
       default:
         break;
     }
@@ -1828,23 +3131,48 @@
       return;
     }
 
-    const pickService = event.target.closest('[data-pick-service]');
-    if (pickService) {
-      bookService = pickService.dataset.pickService;
-      renderServicePicker();
+    const dependentCard = event.target.closest('[data-dependent]');
+    if (dependentCard) {
+      const dependent = state.dependents.find((item) => item.id === dependentCard.dataset.dependent);
+      if (dependent) showToast(`${dependent.name} • ${dependent.relationship} • ${dependent.age || '—'} years old`);
       return;
     }
 
-    const pickPatient = event.target.closest('[data-pick-patient]');
-    if (pickPatient) {
-      bookPatient = pickPatient.dataset.pickPatient;
-      renderPatientPicker();
+    const pickService = event.target.closest('[data-pick-service]');
+    if (pickService) {
+      navigate('book', { service: pickService.dataset.pickService });
       return;
     }
 
     const serviceCard = event.target.closest('[data-service]');
     if (serviceCard) {
       navigate('book', { service: serviceCard.dataset.service });
+      return;
+    }
+
+    const pinDigit = event.target.closest('[data-pin-digit]');
+    if (pinDigit) {
+      handlePinDigit(pinDigit.dataset.pinDigit);
+      return;
+    }
+
+    const familyModeButton = event.target.closest('[data-family-mode]');
+    if (familyModeButton) {
+      familyMode = familyModeButton.dataset.familyMode;
+      renderFamilyAdd();
+      return;
+    }
+
+    const messageFilterButton = event.target.closest('[data-message-filter]');
+    if (messageFilterButton) {
+      messageFilter = messageFilterButton.dataset.messageFilter;
+      renderMessages();
+      return;
+    }
+
+    const messageCard = event.target.closest('[data-message]');
+    if (messageCard) {
+      openMessage(messageCard.dataset.message);
       return;
     }
 
@@ -1890,7 +3218,77 @@
     renderDayAppointments();
   });
 
-  $('#bookForm').addEventListener('submit', handleBookSubmit);
+  appMain.addEventListener('submit', (event) => {
+    const form = event.target.closest('form[data-form]');
+    if (!form) return;
+    event.preventDefault();
+
+    switch (form.dataset.form) {
+      case 'login':
+        handleLoginSubmit(form);
+        break;
+      case 'register':
+        handleRegisterSubmit(form);
+        break;
+      case 'verify':
+        handleVerifySubmit(form);
+        break;
+      case 'personal-details':
+        handlePersonalDetailsSubmit(form);
+        break;
+      case 'pin-creation':
+        handlePinCreationSubmit(form);
+        break;
+      case 'forgot-pin':
+        handleForgotPinSubmit(form);
+        break;
+      case 'booking-patient':
+        handleBookingPatient(form);
+        break;
+      case 'booking-details':
+        handleBookingDetails(form);
+        break;
+      case 'booking-confirm':
+        confirmBooking(form);
+        break;
+      case 'edit-profile':
+        handleEditProfile(form);
+        break;
+      case 'family-add':
+        handleFamilyAdd(form);
+        break;
+      case 'family-register':
+        handleFamilyRegister(form);
+        break;
+      default:
+        break;
+    }
+  });
+
+  appMain.addEventListener('change', (event) => {
+    const bookingFor = event.target.closest('input[name="bookingFor"]');
+    if (bookingFor && bookingDraft) {
+      bookingDraft.bookingFor = bookingFor.value;
+      const relation = $('#bookingRelationField');
+      if (relation) relation.hidden = bookingFor.value === 'myself';
+      return;
+    }
+
+    const setting = event.target.closest('[data-setting]');
+    if (setting) {
+      state.settings[setting.dataset.setting] = setting.checked;
+      saveState();
+      showToast('Notification preferences updated.');
+    }
+  });
+
+  appMain.addEventListener('input', (event) => {
+    const otp = event.target.closest('#otpRow input');
+    if (!otp) return;
+    const digits = otp.value.replace(/\D/g, '');
+    otp.value = digits.slice(-1);
+    if (otp.value && otp.nextElementSibling) otp.nextElementSibling.focus();
+  });
 
   sheetBody.addEventListener('submit', (event) => {
     const form = event.target.closest('form[data-form]');
@@ -1957,6 +3355,32 @@
       renderProfile();
       renderQr();
       showToast('Personal information updated.');
+      return;
+    }
+
+    if (form.dataset.form === 'change-password') {
+      const data = new FormData(form);
+      const password = String(data.get('password') || '');
+      const confirm = String(data.get('confirm') || '');
+      const current = String(data.get('current') || '');
+      const error = $('[data-error="password"]', form);
+      error.textContent = '';
+
+      if (!current) {
+        error.textContent = 'Please enter your current password.';
+        return;
+      }
+      if (password.length < 6) {
+        error.textContent = 'Use at least 6 characters for your new password.';
+        return;
+      }
+      if (password !== confirm) {
+        error.textContent = 'Your new passwords do not match.';
+        return;
+      }
+
+      closeSheet(true);
+      showToast('Your password has been updated.');
     }
   });
 
@@ -1999,10 +3423,6 @@
   function init() {
     setGreeting();
 
-    const dateInput = $('#bookDate');
-    dateInput.min = todayISO();
-    dateInput.value = tomorrowISO();
-
     renderHome();
     renderFamily();
     renderNotifications();
@@ -2010,11 +3430,12 @@
     renderRecords();
     renderAppointments();
     renderProfile();
-    renderServicePicker();
-    renderPatientPicker();
 
     const initial = location.hash.replace('#', '');
-    navigate(SCREENS.includes(initial) ? initial : 'home', { initial: true });
+    const startScreen = SCREENS.includes(initial)
+      ? initial
+      : (state.auth.signedIn ? 'home' : 'splash');
+    navigate(startScreen, { initial: true });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {

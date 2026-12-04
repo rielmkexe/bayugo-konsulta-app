@@ -19,35 +19,69 @@ You can also open `index.html` directly, but a local server is recommended so br
 
 ## Screens
 
+### Onboarding and account
+
+| Route | Screen |
+| --- | --- |
+| `#splash` | Welcome / splash |
+| `#login` | Log in |
+| `#register` | Account creation |
+| `#verify` | Mobile verification (OTP) |
+| `#personal-details` | Personal details |
+| `#account-created` | Account created |
+| `#pin` | Enter 4-digit MPIN |
+| `#pin-creation` | Create / change PIN |
+| `#forgot-pin` | Forgot PIN |
+
+### Resident app
+
 | Route | Screen |
 | --- | --- |
 | `#home` | Home / dashboard |
 | `#notifications` | Notifications |
+| `#messages` | Messages |
 | `#qr` | My health QR |
 | `#family` | Family tree |
+| `#family-add` | Add family member |
+| `#family-register` | Register dependent |
 | `#dependent` | Dependent details |
 | `#vaccination` | Vaccination card |
 | `#history` | Medical history |
 | `#services` | Health services |
-| `#book` | Book appointment |
+| `#book` | Book appointment wizard |
 | `#records` | Health records |
 | `#appointments` | My appointments |
 | `#profile` | Profile |
+| `#edit-profile` | Edit my profile |
+| `#settings` | Settings and security |
+| `#manage-notifications` | Manage notifications |
+| `#manage-device` | Manage linked device |
 
-The bottom navigation covers Home, Notifications, My QR, and Profile. Detail screens hide the bottom navigation and show a back button, matching the Figma frames.
+The bottom navigation covers Home, Notifications, My QR, and Profile. Detail screens hide the bottom navigation and show a back button, matching the Figma frames. Auth screens hide the app header, tab bar, and floating action button.
+
+## Demo account
+
+The app is a front-end prototype, so authentication runs locally:
+
+- Choose **Use demo account** on the login screen, or log in with any email/mobile number and password.
+- The demo MPIN is **2468**. **Skip for demo** also opens the resident app.
+- The verification screen accepts any 6-digit code (**123456** is shown as a hint).
+- Account registration and personal-details screens update the local demo profile.
 
 ## Functional flows
 
-- **Appointment booking** — service and patient selection, date/time, symptom checkboxes, notes, consent validation, duplicate-slot guard, confirmation card with reference number and QR.
+- **Appointment booking** — a two-step, service-specific wizard for all six services (General Consultation, Maternal & Child Health, Vaccinations, Family Planning, Maintenance, Dental Care), with patient details, service-specific questions, date/time, review, consent validation, duplicate-slot guard, confirmation card with reference number and QR.
 - **Appointments** — upcoming/past tabs, cancel with confirmation, status badges.
 - **Notifications** — category filters, unread-only filter, mark all read, notification detail sheet with contextual actions.
-- **Family tree** — connected family cards, shared/dependent record access, pending invitations, add-family-member form.
+- **Messages** — clinic, doctor, and BHW filters, unread state, and full message detail sheet.
+- **Family tree** — connected family cards, shared/dependent record access, pending invitations, adult invitation flow, and dependent registration.
 - **Dependent details** — main info and immunization tracker tabs, QR, vaccination certificate link.
 - **Health records** — member switcher, E-Reseta, medical certificate, vaccination record, printable document modal.
 - **Vaccination card** — printable/downloadable certificate, print-optimized A4 layout.
-- **Profile** — editable personal information, notification settings, privacy sheet, help sheet, data export.
+- **Profile** — full profile editor, messages, settings, privacy sheet, help sheet, data export.
+- **Settings and security** — PIN change, password change sheet, notification preferences, linked-device management, logout.
 - **My QR** — downloadable health QR.
-- **Persistence** — profile, appointments, pending family members, notification reads, and settings are stored in `localStorage` under `bayugo-konsulta-app-v1`.
+- **Persistence** — profile, appointments, family members, dependents, devices, notification/message reads, auth state, and settings are stored in `localStorage` under `bayugo-konsulta-app-v1`.
 
 ## Structure
 

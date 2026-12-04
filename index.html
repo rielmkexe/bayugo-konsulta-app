@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -57,6 +57,14 @@
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9.5"/></symbol>
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.09A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3v-4h.09A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 8.97 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.09A1.7 1.7 0 0 0 15.06 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06L19.83 7l-.06.06A1.7 1.7 0 0 0 19.4 8.94 1.7 1.7 0 0 0 20.96 10H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.5-.7L4 20l1.2-4.5a8 8 0 0 1-.7-3.5 8 8 0 0 1 8-8 8 8 0 0 1 8 7.5Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="4.5"/><path d="m12 12 8-8M16 8l2 2M18 6l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M9 12h9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-edit-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 11.4-2.6"/><path d="M18.5 13.5a2.1 2.1 0 0 1 3 3L16 22l-4 .9.9-4Z"/></symbol>
+  <symbol id="i-shield-lock" viewBox="0 0 24 24"><path d="M12 3.2 19.5 6v6c0 4.8-3.4 7.7-7.5 8.8-4.1-1.1-7.5-4-7.5-8.8V6Z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.8a1.5 1.5 0 0 1 3 0V11"/></symbol>
 </svg>
 
 <!-- ============================================================
@@ -82,6 +90,346 @@
 
     <!-- ---------- Scrollable screens ---------- -->
     <main class="app-main" id="appMain" tabindex="-1">
+
+      <!-- ================= SPLASH ================= -->
+      <section class="screen screen--auth screen--splash" data-screen="splash" aria-label="Welcome to BayuGo-Konsulta">
+        <div class="splash">
+          <div class="splash__orb splash__orb--one" aria-hidden="true"></div>
+          <div class="splash__orb splash__orb--two" aria-hidden="true"></div>
+          <div class="splash__brand">
+            <img class="splash__logo" src="assets/logo.png" alt="BayuGo-Konsulta seal" width="132" height="132">
+            <h1>BayuGo-<span>Konsulta</span></h1>
+            <p>Your family’s health, connected.</p>
+          </div>
+          <div class="splash__foot">
+            <p class="splash__place">Barangay Bayugo Health Center</p>
+            <button class="btn btn--light btn--block" type="button" data-nav="login">Get Started</button>
+            <p class="splash__hint">Resident app • Meycauayan, Bulacan</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LOG IN ================= -->
+      <section class="screen screen--auth" data-screen="login" aria-label="Log in">
+        <div class="auth-shell">
+          <div class="auth-brand">
+            <img src="assets/logo.png" alt="" width="52" height="52">
+            <div><strong>BayuGo-<span>Konsulta</span></strong><small>Barangay Bayugo Health Center</small></div>
+          </div>
+
+          <div class="auth-heading">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Welcome Back!</h1>
+            <p>Log in to access your health information.</p>
+          </div>
+
+          <form class="auth-card auth-form" data-form="login" novalidate>
+            <label class="field">
+              <span>Email address or mobile number</span>
+              <input name="identity" type="text" autocomplete="username" placeholder="example@gmail.com" required>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </label>
+            <p class="field-error" data-error="login"></p>
+            <button class="btn btn--primary btn--block" type="submit">Log In</button>
+            <div class="auth-links">
+              <button class="link-btn" type="button" data-nav="forgot-pin">Forgot password?</button>
+              <p>New Resident? <button class="inline-link" type="button" data-nav="register">Register here</button></p>
+            </div>
+          </form>
+
+          <button class="btn btn--ghost btn--block auth-demo" type="button" data-action="demo-login">
+            <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+            Use demo account
+          </button>
+          <p class="auth-foot">Your health data is protected under RA 10173.</p>
+        </div>
+      </section>
+
+      <!-- ================= ACCOUNT CREATION ================= -->
+      <section class="screen screen--auth" data-screen="register" aria-label="Create account">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-nav="login" aria-label="Back to log in">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>Account creation</span>
+          </div>
+
+          <div class="auth-heading">
+            <p class="eyebrow">ACCOUNT INFO</p>
+            <h1>Create account</h1>
+            <p>Start with your basic resident details.</p>
+          </div>
+
+          <div class="auth-steps" aria-label="Step 1 of 4">
+            <span class="is-active"><b>1</b> Account Info</span>
+            <span><b>2</b> Verification</span>
+            <span><b>3</b> Personal Details</span>
+            <span><b>4</b> Complete</span>
+          </div>
+
+          <form class="auth-card auth-form" data-form="register" novalidate>
+            <label class="field">
+              <span>Full name</span>
+              <input name="fullName" type="text" autocomplete="name" placeholder="Ex. Juan A. Dela Cruz" required>
+            </label>
+            <label class="field">
+              <span>Email address</span>
+              <input name="email" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+            </label>
+            <label class="field">
+              <span>Mobile number</span>
+              <input name="phone" type="tel" inputmode="tel" placeholder="09xx xxx xxxx" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Create a password</span>
+                <input name="password" type="password" autocomplete="new-password" placeholder="••••••••" required>
+              </label>
+              <label class="field">
+                <span>Re-enter your password</span>
+                <input name="confirm" type="password" autocomplete="new-password" placeholder="••••••••" required>
+              </label>
+            </div>
+            <p class="field-error" data-error="register"></p>
+            <button class="btn btn--primary btn--block" type="submit">Create account</button>
+          </form>
+          <p class="auth-foot">Already have an account? <button class="inline-link" type="button" data-nav="login">Log in</button></p>
+        </div>
+      </section>
+
+      <!-- ================= VERIFICATION ================= -->
+      <section class="screen screen--auth" data-screen="verify" aria-label="Verify your account">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-nav="register" aria-label="Back to account details">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>Verification</span>
+          </div>
+
+          <div class="auth-heading auth-heading--center">
+            <p class="eyebrow">VERIFY YOUR ACCOUNT</p>
+            <h1>Check your messages</h1>
+            <p>Enter the 6-digit code sent to your mobile number <strong id="verifyPhone">09xx xxx xxxx</strong>.</p>
+          </div>
+
+          <div class="auth-steps" aria-label="Step 2 of 4">
+            <span><b>1</b> Account Info</span>
+            <span class="is-active"><b>2</b> Verification</span>
+            <span><b>3</b> Personal Details</span>
+            <span><b>4</b> Complete</span>
+          </div>
+
+          <form class="auth-card auth-form" data-form="verify" novalidate>
+            <div class="otp-row" id="otpRow">
+              <input name="d1" inputmode="numeric" maxlength="1" aria-label="Digit 1" required>
+              <input name="d2" inputmode="numeric" maxlength="1" aria-label="Digit 2" required>
+              <input name="d3" inputmode="numeric" maxlength="1" aria-label="Digit 3" required>
+              <input name="d4" inputmode="numeric" maxlength="1" aria-label="Digit 4" required>
+              <input name="d5" inputmode="numeric" maxlength="1" aria-label="Digit 5" required>
+              <input name="d6" inputmode="numeric" maxlength="1" aria-label="Digit 6" required>
+            </div>
+            <p class="field-help">Demo code: <strong>123456</strong></p>
+            <p class="field-error" data-error="verify"></p>
+            <button class="btn btn--primary btn--block" type="submit">Next</button>
+          </form>
+          <p class="auth-foot">Didn’t receive the code? <button class="inline-link" type="button" data-action="resend-code">Resend (<span id="resendTimer">00:50</span>)</button></p>
+        </div>
+      </section>
+
+      <!-- ================= PERSONAL DETAILS ================= -->
+      <section class="screen screen--auth" data-screen="personal-details" aria-label="Personal details">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-nav="verify" aria-label="Back to verification">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>Personal details</span>
+          </div>
+
+          <div class="auth-heading">
+            <p class="eyebrow">PERSONAL DETAILS</p>
+            <h1>Tell us about you</h1>
+            <p>Please fill in your information.</p>
+          </div>
+
+          <div class="auth-steps" aria-label="Step 3 of 4">
+            <span><b>1</b> Account Info</span>
+            <span><b>2</b> Verification</span>
+            <span class="is-active"><b>3</b> Personal Details</span>
+            <span><b>4</b> Complete</span>
+          </div>
+
+          <form class="auth-card auth-form" data-form="personal-details" novalidate>
+            <label class="field">
+              <span>Date of birth</span>
+              <input name="birthdate" type="date" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Municipality / City</span>
+                <select name="municipality" required>
+                  <option value="">Select municipality/city</option>
+                  <option>Meycauayan</option>
+                  <option>Marilao</option>
+                  <option>Bocaue</option>
+                  <option>Obando</option>
+                  <option>Valenzuela</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Barangay</span>
+                <select name="barangay" required>
+                  <option value="">Select barangay</option>
+                  <option>Bayugo</option>
+                  <option>Banga</option>
+                  <option>Calvario</option>
+                  <option>Camalig</option>
+                  <option>Poblacion</option>
+                  <option>Saluysoy</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Complete address</span>
+              <input name="address" type="text" autocomplete="street-address" placeholder="House no., street, subdivision" required>
+            </label>
+            <label class="field">
+              <span>Gender</span>
+              <select name="sex" required>
+                <option value="">Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Prefer not to say</option>
+              </select>
+            </label>
+            <p class="field-error" data-error="details"></p>
+            <button class="btn btn--primary btn--block" type="submit">Complete</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= ACCOUNT CREATED ================= -->
+      <section class="screen screen--auth" data-screen="account-created" aria-label="Account created">
+        <div class="auth-shell auth-shell--center">
+          <div class="success-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <p class="eyebrow">ACCOUNT CREATED!</p>
+          <h1 class="auth-result-title">Welcome to<br>BayuGo-Konsulta!</h1>
+          <p class="auth-result-text">Your account has been successfully created. You can now log in and start using the app.</p>
+          <div class="auth-result-actions">
+            <button class="btn btn--primary btn--block" type="button" data-nav="login">Go to Login</button>
+            <button class="btn btn--ghost btn--block" type="button" data-action="enter-app">Back to home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PIN CODE ================= -->
+      <section class="screen screen--auth screen--pin" data-screen="pin" aria-label="Enter your MPIN">
+        <div class="auth-shell auth-shell--center pin-shell">
+          <img class="pin-logo" src="assets/logo.png" alt="" width="64" height="64">
+          <p class="eyebrow">SECURE ACCESS</p>
+          <h1 class="auth-result-title">Enter Your MPIN</h1>
+          <p class="auth-result-text">Enter your 4-digit PIN to access your account.</p>
+
+          <div class="pin-dots" id="pinDots" aria-label="PIN entry">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p class="field-error pin-error" id="pinError"></p>
+
+          <div class="pin-pad" aria-label="PIN keypad">
+            <button type="button" data-pin-digit="1">1</button>
+            <button type="button" data-pin-digit="2">2</button>
+            <button type="button" data-pin-digit="3">3</button>
+            <button type="button" data-pin-digit="4">4</button>
+            <button type="button" data-pin-digit="5">5</button>
+            <button type="button" data-pin-digit="6">6</button>
+            <button type="button" data-pin-digit="7">7</button>
+            <button type="button" data-pin-digit="8">8</button>
+            <button type="button" data-pin-digit="9">9</button>
+            <button class="pin-pad__ghost" type="button" data-action="use-demo-pin">Demo</button>
+            <button type="button" data-pin-digit="0">0</button>
+            <button class="pin-pad__back" type="button" data-action="pin-backspace" aria-label="Delete digit">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+          </div>
+
+          <div class="pin-links">
+            <button class="inline-link" type="button" data-nav="forgot-pin">Forgot PIN?</button>
+            <button class="inline-link" type="button" data-action="skip-pin">Skip for demo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PIN CREATION ================= -->
+      <section class="screen screen--auth" data-screen="pin-creation" aria-label="Create PIN">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-nav="settings" aria-label="Back to settings">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>PIN settings</span>
+          </div>
+
+          <div class="auth-heading">
+            <p class="eyebrow">SECURITY</p>
+            <h1>Create Your 4-Digit PIN</h1>
+            <p>Set a personal 4-digit PIN to keep your health records safe.</p>
+          </div>
+
+          <form class="auth-card auth-form" data-form="pin-creation" novalidate>
+            <label class="field">
+              <span>Enter New PIN</span>
+              <input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+            </label>
+            <label class="field">
+              <span>Confirm New PIN</span>
+              <input name="confirm" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+            </label>
+            <p class="field-help">Avoid obvious numbers like 1234 or your birthday.</p>
+            <p class="field-error" data-error="pin"></p>
+            <button class="btn btn--primary btn--block" type="submit">Save PIN &amp; Continue</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= FORGOT PIN ================= -->
+      <section class="screen screen--auth" data-screen="forgot-pin" aria-label="Forgot PIN">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-nav="login" aria-label="Back to log in">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>Account recovery</span>
+          </div>
+
+          <div class="auth-heading">
+            <p class="eyebrow">FORGOT PIN</p>
+            <h1>Reset Your 4-Digit MPIN</h1>
+            <p>Enter your registered mobile number to receive a verification code.</p>
+          </div>
+
+          <form class="auth-card auth-form" data-form="forgot-pin" novalidate>
+            <label class="field">
+              <span>Mobile Number</span>
+              <div class="phone-field">
+                <span>+63</span>
+                <input name="phone" type="tel" inputmode="tel" placeholder="9XX XXX XXXX" required>
+              </div>
+            </label>
+            <p class="field-help">We will send a 6-digit One-Time PIN (OTP) via SMS.</p>
+            <p class="field-error" data-error="forgot"></p>
+            <button class="btn btn--primary btn--block" type="submit">Send OTP Code</button>
+          </form>
+          <div class="note note--info">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
+            <p>For your safety, never share your OTP with anyone.</p>
+          </div>
+        </div>
+      </section>
 
       <!-- ================= HOME ================= -->
       <section class="screen" data-screen="home" aria-label="Home dashboard">
@@ -206,7 +554,7 @@
         <div class="tree" id="familyTree"></div>
         <p class="family-hint">Select a member to view their records.</p>
 
-        <button class="btn btn--primary btn--add" type="button" data-sheet="add-member">
+        <button class="btn btn--primary btn--add" type="button" data-nav="family-add">
           <span class="btn__round"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
           <span>Add family member</span>
         </button>
@@ -406,72 +754,14 @@
       <!-- ================= BOOK APPOINTMENT ================= -->
       <section class="screen" data-screen="book" aria-label="Book an appointment">
         <div class="screen-head">
-          <button class="back-btn" type="button" data-nav="home" aria-label="Back to home">
+          <button class="back-btn" type="button" data-action="book-back" aria-label="Go back">
             <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
           </button>
-          <h1 class="screen-head__title">BOOK APPOINTMENT</h1>
+          <h1 class="screen-head__title" id="bookTitle">BOOK APPOINTMENT</h1>
           <span class="screen-head__spacer" aria-hidden="true"></span>
         </div>
 
-        <div id="bookFormWrap">
-          <form class="form" id="bookForm" novalidate>
-            <fieldset class="field-group">
-              <legend>Select a service</legend>
-              <div class="service-picker" id="servicePicker"></div>
-              <p class="field-error" data-error="service"></p>
-            </fieldset>
-
-            <fieldset class="field-group">
-              <legend>Who is this for?</legend>
-              <div class="patient-picker" id="patientPicker"></div>
-            </fieldset>
-
-            <div class="field-row">
-              <label class="field">
-                <span>Date</span>
-                <input type="date" id="bookDate" name="date" required>
-              </label>
-              <label class="field">
-                <span>Time</span>
-                <select id="bookTime" name="time">
-                  <option value="8:00 AM">8:00 AM</option>
-                  <option value="9:00 AM" selected>9:00 AM</option>
-                  <option value="10:00 AM">10:00 AM</option>
-                  <option value="11:00 AM">11:00 AM</option>
-                  <option value="1:00 PM">1:00 PM</option>
-                  <option value="2:00 PM">2:00 PM</option>
-                  <option value="3:00 PM">3:00 PM</option>
-                </select>
-              </label>
-            </div>
-
-            <fieldset class="field-group">
-              <legend>Pre-consultation</legend>
-              <p class="field-help">Select any symptoms you are experiencing so the health worker can prepare.</p>
-              <div class="check-grid" id="symptomGrid">
-                <label class="check"><input type="checkbox" name="symptom" value="Fever"><span>Fever</span></label>
-                <label class="check"><input type="checkbox" name="symptom" value="Cough or colds"><span>Cough or colds</span></label>
-                <label class="check"><input type="checkbox" name="symptom" value="Headache"><span>Headache</span></label>
-                <label class="check"><input type="checkbox" name="symptom" value="Stomach pain"><span>Stomach pain</span></label>
-                <label class="check"><input type="checkbox" name="symptom" value="Follow-up visit"><span>Follow-up visit</span></label>
-                <label class="check"><input type="checkbox" name="symptom" value="Others"><span>Others</span></label>
-              </div>
-              <label class="field">
-                <span>Notes for the health worker (optional)</span>
-                <textarea id="bookNotes" rows="3" placeholder="Tell us anything else we should know…"></textarea>
-              </label>
-            </fieldset>
-
-            <label class="consent">
-              <input type="checkbox" id="bookConsent">
-              <span>I consent to the collection and processing of my health information by Barangay Bayugo Health Center under the Data Privacy Act of 2012 (RA 10173).</span>
-            </label>
-
-            <p class="field-error" data-error="form"></p>
-
-            <button class="btn btn--primary btn--block" type="submit">Confirm appointment</button>
-          </form>
-        </div>
+        <div id="bookWizard"></div>
 
         <div class="book-success" id="bookSuccess" hidden>
           <div class="book-success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
@@ -531,6 +821,314 @@
         </button>
       </section>
 
+      <!-- ================= MESSAGES ================= -->
+      <section class="screen" data-screen="messages" aria-label="Barangay health center messages">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="profile" aria-label="Back to profile">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">MESSAGES</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <p class="screen-lead">Barangay Health Center messages</p>
+        <div class="chip-row" id="messageFilters" role="group" aria-label="Filter messages">
+          <button class="chip is-active" type="button" data-message-filter="all">ALL</button>
+          <button class="chip" type="button" data-message-filter="clinic">CLINIC</button>
+          <button class="chip" type="button" data-message-filter="doctor">DOCTOR</button>
+          <button class="chip" type="button" data-message-filter="bhw">BHW</button>
+        </div>
+        <div class="message-list" id="messageList"></div>
+      </section>
+
+      <!-- ================= EDIT MY PROFILE ================= -->
+      <section class="screen" data-screen="edit-profile" aria-label="Edit my profile">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="profile" aria-label="Back to profile">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">EDIT MY PROFILE</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <form class="form profile-edit" data-form="edit-profile" novalidate>
+          <div class="profile-edit__head">
+            <div class="avatar avatar--lg" id="editAvatar" aria-hidden="true">KS</div>
+            <h2 id="editDisplayName">Katherine C. Salvacion</h2>
+            <p>Patient No. 2026-1234</p>
+            <span class="badge badge--blue">Verified resident</span>
+          </div>
+
+          <div class="edit-card">
+            <label class="field">
+              <span>Full name</span>
+              <input name="fullName" id="editFullName" type="text" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Date of birth</span>
+              <input name="birthdate" id="editBirthdate" type="date" required>
+            </label>
+            <div class="edit-row">
+              <label class="field">
+                <span>Mobile number</span>
+                <input name="phone" id="editPhone" type="tel" required>
+              </label>
+              <button class="change-link" type="button" data-action="focus-field" data-field="editPhone">Change</button>
+            </div>
+            <div class="edit-row">
+              <label class="field">
+                <span>Email address</span>
+                <input name="email" id="editEmail" type="email" required>
+              </label>
+              <button class="change-link" type="button" data-action="focus-field" data-field="editEmail">Change</button>
+            </div>
+            <div class="edit-row">
+              <label class="field">
+                <span>Address</span>
+                <input name="address" id="editAddress" type="text" required>
+              </label>
+              <button class="change-link" type="button" data-action="focus-field" data-field="editAddress">Change</button>
+            </div>
+            <label class="field">
+              <span>Sex</span>
+              <select name="sex" id="editSex">
+                <option>Female</option>
+                <option>Male</option>
+                <option>Prefer not to say</option>
+              </select>
+            </label>
+            <p class="field-help">Your details help the clinic identify you and share updates about your visits.</p>
+            <p class="field-error" data-error="edit-profile"></p>
+            <button class="btn btn--primary btn--block" type="submit">Save Changes</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section class="screen" data-screen="settings" aria-label="Settings">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="profile" aria-label="Back to profile">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">SETTINGS</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <p class="screen-lead">Account and security</p>
+        <div class="settings-group">
+          <button class="settings-item" type="button" data-nav="pin-creation">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>
+            <span class="menu-item__text"><strong>Change your PIN code</strong><small>Update your 4-digit MPIN</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="settings-item" type="button" data-sheet="change-password">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <span class="menu-item__text"><strong>Change your password</strong><small>Keep your account secure</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="settings-item" type="button" data-nav="manage-notifications">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <span class="menu-item__text"><strong>Manage notifications</strong><small>Push, reminders and announcements</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="settings-item" type="button" data-nav="manage-device">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg></span>
+            <span class="menu-item__text"><strong>Manage linked device</strong><small>See where your account is active</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <button class="settings-item" type="button" data-sheet="privacy">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg></span>
+            <span class="menu-item__text"><strong>Privacy &amp; consent</strong><small>Data Privacy Act controls</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="settings-item" type="button" data-sheet="help">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span class="menu-item__text"><strong>Help &amp; support</strong><small>Contact the health center</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="settings-item settings-item--danger" type="button" data-action="logout">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></span>
+            <span class="menu-item__text"><strong>Log out</strong><small>Sign out of this device</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+        <p class="profile-foot">BayuGo-Konsulta v1.0 • Barangay Bayugo, Meycauayan, Bulacan</p>
+      </section>
+
+      <!-- ================= MANAGE NOTIFICATIONS ================= -->
+      <section class="screen" data-screen="manage-notifications" aria-label="Manage notifications">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="settings" aria-label="Back to settings">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">MANAGE NOTIFICATIONS</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <div class="settings-card">
+          <div class="toggle-row">
+            <div><strong>Push notifications</strong><small>Receive timely updates and alerts on your device.</small></div>
+            <label class="switch"><input type="checkbox" data-setting="push"><span></span></label>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Marketing communication</strong><small>Personalised news, announcements and offers.</small></div>
+            <label class="switch"><input type="checkbox" data-setting="marketing"><span></span></label>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Appointment reminders</strong><small>A reminder the day before your visit.</small></div>
+            <label class="switch"><input type="checkbox" data-setting="reminders"><span></span></label>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Results &amp; documents</strong><small>E-Reseta, certificates and lab results.</small></div>
+            <label class="switch"><input type="checkbox" data-setting="results"><span></span></label>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Barangay announcements</strong><small>Vaccination drives and health programs.</small></div>
+            <label class="switch"><input type="checkbox" data-setting="announcements"><span></span></label>
+          </div>
+        </div>
+        <div class="note note--info">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p>Critical appointment updates are always sent for your safety.</p>
+        </div>
+      </section>
+
+      <!-- ================= MANAGE LINKED DEVICE ================= -->
+      <section class="screen" data-screen="manage-device" aria-label="Manage linked device">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="settings" aria-label="Back to settings">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">MANAGE LINKED DEVICE</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <p class="screen-lead">This device is linked to:</p>
+        <div id="deviceList"></div>
+        <div class="note note--info">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p>You can only link one device at a time. We’ll automatically remove your current device if you log in on another one.</p>
+        </div>
+      </section>
+
+      <!-- ================= ADD FAMILY MEMBER ================= -->
+      <section class="screen" data-screen="family-add" aria-label="Add family member">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="family" aria-label="Back to family tree">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">ADD FAMILY MEMBER</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <div class="family-intro">
+          <h2>Bring your family together</h2>
+          <p>Invite an adult or register a child in your care.</p>
+        </div>
+
+        <div class="segmented segmented--wide" role="tablist" aria-label="Family member type">
+          <button class="segmented__btn is-active" type="button" role="tab" aria-selected="true" data-family-mode="adult">Invite an adult</button>
+          <button class="segmented__btn" type="button" role="tab" aria-selected="false" data-family-mode="dependent">Register a dependent</button>
+        </div>
+
+        <form class="form" data-form="family-add" novalidate>
+          <div class="form-card">
+            <label class="field">
+              <span>Full name</span>
+              <input name="name" type="text" autocomplete="name" placeholder="Ex. Karl Salvacion" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Relationship to you</span>
+                <select name="relationship">
+                  <option>Brother</option>
+                  <option>Sister</option>
+                  <option>Mother</option>
+                  <option>Father</option>
+                  <option>Spouse</option>
+                  <option>Son</option>
+                  <option>Daughter</option>
+                  <option>Guardian</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="field" id="familyEmailField">
+                <span>Email address</span>
+                <input name="email" type="email" placeholder="karlcslvcn@gmail.com">
+              </label>
+            </div>
+            <p class="field-help" id="familyModeHelp">You send an invitation to their email. They accept and choose what to share. Their shared history appears in Family Tree.</p>
+            <p class="field-error" data-error="family-add"></p>
+            <button class="btn btn--primary btn--block" type="submit" id="familyAddSubmit">Send Invitation</button>
+          </div>
+        </form>
+
+        <div class="note note--shared">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+          <p>They stay in control of their records. No medical records are shared until they accept. Adults can change or revoke access at any time.</p>
+        </div>
+      </section>
+
+      <!-- ================= REGISTER DEPENDENT ================= -->
+      <section class="screen" data-screen="family-register" aria-label="Register dependent">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-nav="family-add" aria-label="Back to add family member">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <h1 class="screen-head__title">REGISTRATION DETAILS</h1>
+          <span class="screen-head__spacer" aria-hidden="true"></span>
+        </div>
+
+        <p class="screen-lead">Register a child in your care</p>
+        <form class="form" data-form="family-register" novalidate>
+          <div class="form-card">
+            <label class="field">
+              <span>Full name</span>
+              <input name="name" id="registerName" type="text" placeholder="Ex. Karl Salvacion" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Relationship to you</span>
+                <select name="relationship" id="registerRelationship">
+                  <option>Son</option>
+                  <option>Daughter</option>
+                  <option>Brother</option>
+                  <option>Sister</option>
+                  <option>Guardian</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Date of birth</span>
+                <input name="birthdate" type="date" required>
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Sex</span>
+                <select name="sex">
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input name="email" type="email" placeholder="karlcslvcn@gmail.com">
+              </label>
+            </div>
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>I confirm that I am the parent or legal guardian of this dependent and consent to manage their health records.</span>
+            </label>
+            <p class="field-error" data-error="family-register"></p>
+            <button class="btn btn--primary btn--block" type="submit">Register now</button>
+          </div>
+        </form>
+      </section>
+
       <!-- ================= PROFILE ================= -->
       <section class="screen" data-screen="profile" aria-label="My profile">
         <div class="profile-card">
@@ -547,8 +1145,8 @@
         </div>
 
         <div class="menu-list">
-          <button class="menu-item" type="button" data-sheet="personal-info">
-            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <button class="menu-item" type="button" data-nav="edit-profile">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-edit-user"/></svg></span>
             <span class="menu-item__text"><strong>Personal information</strong><small>Name, birthdate, contact details</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
@@ -567,9 +1165,14 @@
             <span class="menu-item__text"><strong>My appointments</strong><small>Upcoming and past consultations</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
-          <button class="menu-item" type="button" data-sheet="notification-settings">
-            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
-            <span class="menu-item__text"><strong>Notification settings</strong><small>Reminders, results and announcements</small></span>
+          <button class="menu-item" type="button" data-nav="messages">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
+            <span class="menu-item__text"><strong>Messages</strong><small>Clinic, doctor and BHW updates</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-nav="settings">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span>
+            <span class="menu-item__text"><strong>Settings</strong><small>PIN, password and linked device</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
           <button class="menu-item" type="button" data-sheet="privacy">
@@ -659,6 +1262,6 @@
 ============================================================ -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

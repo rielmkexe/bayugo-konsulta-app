@@ -1,8 +1,8 @@
-# BayuGo-Konsulta — Resident App
+# BayuGo-Konsulta — Resident & Health Center Apps
 
-A static, mobile-first front-end for the **BayuGo-Konsulta resident/user app** of Barangay Bayugo Health Center. The screens and visual language follow the supplied Figma export; the flows are functional and run entirely in the browser.
+Static front ends for Barangay Bayugo Health Center: a mobile-first **resident app** and a desktop **admin/superadmin workspace**. Both follow the supplied Figma exports, need no build step, and run entirely in the browser.
 
-This is the resident-facing app, not the BHW/admin web dashboard.
+The resident app is the patient-facing mobile experience. The health center workspace is a separate desktop web app for staff operations and management.
 
 ## Run it
 
@@ -13,11 +13,14 @@ No build step or dependencies are required.
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:4173/index.html>.
+Then open:
 
-You can also open `index.html` directly, but a local server is recommended so browser storage, downloads, and print previews behave consistently.
+- Resident app — <http://127.0.0.1:4173/index.html>
+- Health center workspace — <http://127.0.0.1:4173/admin/index.html>
 
-## Screens
+You can also open the HTML files directly, but a local server is recommended so browser storage, downloads, and print previews behave consistently.
+
+## Resident app screens
 
 ### Onboarding and account
 
@@ -59,6 +62,23 @@ You can also open `index.html` directly, but a local server is recommended so br
 
 The bottom navigation covers Home, Notifications, My QR, and Profile. Detail screens hide the bottom navigation and show a back button, matching the Figma frames. Auth screens hide the app header, tab bar, and floating action button.
 
+## Health center workspace (admin & superadmin)
+
+A desktop web app for staff at `admin/index.html`. It shares the resident app’s Poppins typography, navy/red palette, and seal logo, with a sidebar/topbar shell sized for 1280 × 890 screens.
+
+| Route | Screen |
+| --- | --- |
+| `#admin/data` | Admin daily operations dashboard |
+| `#admin/stocks` | Admin medicine stocks |
+| `#admin/patient-log` | Admin patient log |
+| `#superadmin/data` | Superadmin center overview |
+| `#superadmin/stocks` | Superadmin medicine stocks |
+| `#superadmin/patient-log` | Superadmin patient log |
+
+Use the user menu to switch between the **Admin** (Maria Santos) and **Superadmin** (Dr. Elena Cruz) workspaces; the current screen is preserved. The workspace includes live search and filters, CSV export, stock editing, patient check-in, record editing, pagination, notifications, date snapshots, settings, and help dialogs.
+
+The workspace uses sample data held in browser memory and resets on reload. Changes made during a session are reflected immediately across the dashboard, stocks, and patient log.
+
 ## Demo account
 
 The app is a front-end prototype, so authentication runs locally:
@@ -67,6 +87,7 @@ The app is a front-end prototype, so authentication runs locally:
 - The demo MPIN is **2468**. **Skip for demo** also opens the resident app.
 - The verification screen accepts any 6-digit code (**123456** is shown as a hint).
 - Account registration and personal-details screens update the local demo profile.
+- The health center workspace opens directly in the Admin workspace; use the user menu to switch roles. No staff login is required for the demo.
 
 ## Functional flows
 
@@ -87,20 +108,26 @@ The app is a front-end prototype, so authentication runs locally:
 
 ```
 .
-├── index.html          # Screens, SVG icon sprite, sheets/modals
-├── styles.css          # Design tokens, layout, responsive and print styles
-├── app.js              # Data, rendering, routing, interactions, persistence
+├── index.html          # Resident app screens, SVG icon sprite, sheets/modals
+├── styles.css          # Resident design tokens, layout, responsive and print styles
+├── app.js              # Resident data, rendering, routing, interactions, persistence
+├── admin/
+│   ├── index.html      # Health center workspace shell and icon sprite
+│   ├── styles.css      # Desktop workspace layout and responsive styling
+│   └── app.js          # Workspace routing, sample data, dialogs, filters, exports
 ├── assets/
 │   ├── logo.png
 │   ├── qr-katherine.svg
 │   └── qr-kiel.svg
-├── screenshots/        # 430 × 932 previews of each screen
+├── screenshots/        # 430 × 932 resident app previews
+│   └── admin/          # 1280 × 890 workspace previews
 └── README.md
 ```
 
 ## Notes
 
 - Sample resident data is used throughout (Katherine C. Salvacion and family). The app is a prototype and has no backend.
+- The workspace uses 48 sample visits and 12 tracked medicines, with no backend or cross-reload persistence.
 - The QR codes encode demo verification URLs and are static SVG assets.
 - To reset all local changes, clear `bayugo-konsulta-app-v1` from browser storage or run `localStorage.removeItem('bayugo-konsulta-app-v1')` in the console.
 - Print/PDF actions use the browser print dialog. Choose “Save as PDF” to keep a digital copy.

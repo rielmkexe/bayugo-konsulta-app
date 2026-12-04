@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BayuGo-Konsulta — Health Center Workspace</title>
+  <meta name="description" content="BayuGo-Konsulta health center workspace: daily operations, medicine stock and patient logs for admins and superadmins.">
+  <meta name="theme-color" content="#0b2d8b">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ICON SPRITE
+============================================================ -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M20.5 7.8 12 3 3.5 7.8v8.4L12 21l8.5-4.8Z"/><path d="M3.8 7.9 12 12.4l8.2-4.5M12 12.4V21"/><path d="m7.7 5.4 8.5 4.7"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M8 4.5H5.5v16h13v-16H16"/><path d="M9 3h6v3H9z"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.09A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3v-4h.09A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 8.97 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.09A1.7 1.7 0 0 0 15.06 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06L19.83 7l-.06.06A1.7 1.7 0 0 0 19.4 8.94 1.7 1.7 0 0 0 20.96 10H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.7v.4"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5Z"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="9" width="19" height="6" rx="3"/><path d="M12 9v6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19Z"/><path d="M12 9v5"/><circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2"/><path d="M18 14.4A6 6 0 0 1 22 20"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19.5 6v6c0 4.8-3.4 7.7-7.5 8.8-4.1-1.1-7.5-4-7.5-8.8V6Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M9 12h9"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17 10 11l3.5 3.5L20 8"/><path d="M15 8h5v5"/></symbol>
+</svg>
+
+<div class="admin-app" id="adminApp">
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#admin/data" data-brand-link aria-label="BayuGo-Konsulta workspace home">
+      <img class="brand__logo" src="../assets/logo.png" alt="" width="54" height="54">
+      <span class="brand__text">
+        <span class="brand__name">BayuGo</span>
+        <span class="brand__sub">K O N S U L T A</span>
+      </span>
+    </a>
+
+    <div class="org-card">
+      <span class="org-card__icon" id="orgIcon"></span>
+      <span class="org-card__body">
+        <strong id="orgRole">Admin</strong>
+        <small>Bayugo Health Center</small>
+      </span>
+    </div>
+
+    <nav class="side-nav" aria-label="Workspace sections">
+      <p class="nav-caption">Workspace</p>
+      <a class="nav-link" href="#admin/data" data-route-link="data">
+        <span class="nav-link__icon" data-nav-icon="data"></span>
+        <span>Data</span>
+      </a>
+      <a class="nav-link" href="#admin/stocks" data-route-link="stocks">
+        <span class="nav-link__icon" data-nav-icon="stocks"></span>
+        <span>Stocks</span>
+      </a>
+      <a class="nav-link" href="#admin/patient-log" data-route-link="patient-log">
+        <span class="nav-link__icon" data-nav-icon="patient-log"></span>
+        <span>Patient log</span>
+      </a>
+    </nav>
+
+    <section class="active-admins" id="activeAdmins" hidden aria-labelledby="activeAdminsTitle">
+      <div class="active-admins__head">
+        <p id="activeAdminsTitle">Active admins</p>
+        <span>3 online</span>
+      </div>
+      <ul id="activeAdminsList"></ul>
+    </section>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-utilities">
+      <button class="utility-link" type="button" data-open-settings>
+        <span data-util-icon="settings"></span>
+        <span>Settings</span>
+      </button>
+      <button class="utility-link" type="button" data-open-help>
+        <span data-util-icon="help"></span>
+        <span>Help &amp; support</span>
+      </button>
+    </div>
+
+    <p class="sidebar-copy">BAYUGOKONSULTA</p>
+  </aside>
+
+  <!-- ============================================================
+       WORKSPACE
+  ============================================================ -->
+  <div class="workspace">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <span>Workspace</span>
+        <svg class="icon breadcrumb__sep"><use href="#i-chevron-right"></use></svg>
+        <strong id="breadcrumbCurrent">Data</strong>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="menu-anchor">
+          <button class="date-chip" id="dateButton" type="button" aria-haspopup="true" aria-expanded="false">
+            <span id="topbarDate">Sun, 22 Nov 2026</span>
+            <svg class="icon"><use href="#i-chevron-down"></use></svg>
+          </button>
+          <div class="popover date-popover" id="datePopover" hidden>
+            <p class="popover__label">Snapshot date</p>
+            <button type="button" class="menu-option is-selected" data-date-option="22 Nov 2026">
+              <span><strong>Today</strong><small>Sun, 22 Nov 2026</small></span>
+              <svg class="icon"><use href="#i-check"></use></svg>
+            </button>
+            <button type="button" class="menu-option" data-date-option="21 Nov 2026">
+              <span><strong>Yesterday</strong><small>Sat, 21 Nov 2026</small></span>
+              <svg class="icon"><use href="#i-check"></use></svg>
+            </button>
+            <button type="button" class="menu-option" data-date-option="16–22 Nov 2026">
+              <span><strong>This week</strong><small>16–22 Nov 2026</small></span>
+              <svg class="icon"><use href="#i-check"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-anchor">
+          <button class="icon-button notification-button" id="bellButton" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+            <svg class="icon"><use href="#i-bell"></use></svg>
+            <span class="notification-dot" id="notificationDot"></span>
+          </button>
+          <div class="popover notification-popover" id="notificationPopover" hidden>
+            <div class="popover__head">
+              <div>
+                <strong>Notifications</strong>
+                <small>Updates from your health center</small>
+              </div>
+              <button type="button" class="text-button" id="markAllRead">Mark all read</button>
+            </div>
+            <div id="notificationList"></div>
+            <p class="popover__foot">Showing activity from today</p>
+          </div>
+        </div>
+
+        <div class="menu-anchor user-anchor">
+          <button class="user-button" id="userButton" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="user-button__copy">
+              <strong id="userName">Maria Santos</strong>
+              <small id="userRole">Admin</small>
+            </span>
+            <span class="avatar" id="userAvatar">MS</span>
+            <svg class="icon"><use href="#i-chevron-down"></use></svg>
+          </button>
+          <div class="popover user-popover" id="userPopover" hidden>
+            <div class="user-popover__head">
+              <span class="avatar avatar--lg" id="userAvatarLarge">MS</span>
+              <span>
+                <strong id="userNameLarge">Maria Santos</strong>
+                <small id="userEmail">maria.santos@bayugo.ph</small>
+              </span>
+            </div>
+            <div class="popover__section">
+              <p class="popover__label">Switch workspace</p>
+              <button class="menu-option" type="button" data-switch-role="admin">
+                <span><strong>Admin</strong><small>Daily operations</small></span>
+                <svg class="icon"><use href="#i-check"></use></svg>
+              </button>
+              <button class="menu-option" type="button" data-switch-role="superadmin">
+                <span><strong>Superadmin</strong><small>Center management</small></span>
+                <svg class="icon"><use href="#i-check"></use></svg>
+              </button>
+            </div>
+            <div class="popover__section popover__section--plain">
+              <button class="menu-option menu-option--simple" type="button" data-open-settings>
+                <span><strong>Workspace settings</strong></span>
+                <svg class="icon"><use href="#i-settings"></use></svg>
+              </button>
+              <a class="menu-option menu-option--simple" href="../index.html">
+                <span><strong>Open resident app</strong></span>
+                <svg class="icon"><use href="#i-device"></use></svg>
+              </a>
+              <button class="menu-option menu-option--simple" type="button" data-sign-out>
+                <span><strong>Sign out</strong></span>
+                <svg class="icon"><use href="#i-logout"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page" id="viewRoot" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIALOG / TOAST
+============================================================ -->
+<dialog class="app-dialog" id="appDialog" aria-labelledby="dialogTitle">
+  <div id="dialogContent"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

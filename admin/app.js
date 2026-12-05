@@ -8,6 +8,8 @@
 
   const AUTH_KEY = 'bayugo-workspace-auth';
   const ROLE_KEY = 'bayugo-workspace-role';
+  const ACCOUNT_KEY = 'bayugo-workspace-email';
+  const DEMO_PASSWORD = 'bayugo2026';
 
   function readSession(key) {
     try { return window.sessionStorage.getItem(key); } catch (error) { return null; }
@@ -54,6 +56,48 @@
     stocks: 'Stocks',
     'patient-log': 'Patient log'
   };
+
+  /* ------------------------------------------------------------------------
+     Staff accounts — one fixed role per account
+     ------------------------------------------------------------------------ */
+
+  const STAFF_ACCOUNTS = {
+    [USERS.admin.email]: {
+      email: USERS.admin.email,
+      role: 'admin',
+      password: DEMO_PASSWORD
+    },
+    [USERS.superadmin.email]: {
+      email: USERS.superadmin.email,
+      role: 'superadmin',
+      password: DEMO_PASSWORD
+    }
+  };
+
+  function findStaffAccount(email) {
+    const key = String(email || '').trim().toLowerCase();
+    return STAFF_ACCOUNTS[key] || null;
+  }
+
+  function sessionAccount() {
+    if (readSession(AUTH_KEY) !== 'true') return null;
+    return findStaffAccount(readSession(ACCOUNT_KEY));
+  }
+
+  function sessionRole() {
+    const account = sessionAccount();
+    return account ? account.role : null;
+  }
+
+  function restrictedNotice(attemptedRole, accountRole) {
+    if (attemptedRole === 'superadmin' && accountRole === 'admin') {
+      return 'Superadmin is restricted to superadmin accounts.';
+    }
+    if (attemptedRole === 'admin' && accountRole === 'superadmin') {
+      return 'Admin workspace is restricted to admin accounts.';
+    }
+    return 'That workspace is not available for this account.';
+  }
 
   const ACTIVE_ADMINS = [
     { name: 'Maria Santos', role: 'Front desk' },
@@ -209,11 +253,16 @@
      State
      ------------------------------------------------------------------------ */
 
+  const activeAccount = sessionAccount();
+
   const state = {
-    authenticated: readSession(AUTH_KEY) === 'true',
-    loginRole: readSession(ROLE_KEY) === 'superadmin' ? 'superadmin' : 'admin',
+    authenticated: Boolean(activeAccount),
+    accountEmail: activeAccount ? activeAccount.email : '',
+    loginRole: activeAccount
+      ? activeAccount.role
+      : (readSession(ROLE_KEY) === 'superadmin' ? 'superadmin' : 'admin'),
     pendingRoute: null,
-    role: 'admin',
+    role: activeAccount ? activeAccount.role : 'admin',
     view: 'data',
     historyTab: 'all',
     stockSearch: '',
@@ -400,6 +449,23 @@
     window.location.hash = nextHash;
   }
 
+  /* Keep an authenticated account inside its assigned role. */
+  function guardRoute() {
+    if (state.screen !== 'app' || !state.authenticated) return false;
+
+    const authorizedRole = sessionRole();
+    if (!authorizedRole || state.role === authorizedRole) return false;
+
+    const attemptedRole = state.role;
+    const view = VIEWS[state.view] ? state.view : 'data';
+
+    state.role = authorizedRole;
+    state.view = view;
+    window.history.replaceState(null, '', `#${authorizedRole}/${view}`);
+    showToast(restrictedNotice(attemptedRole, authorizedRole));
+    return true;
+  }
+
   /* ------------------------------------------------------------------------
      Chrome rendering
      ------------------------------------------------------------------------ */
@@ -438,11 +504,6 @@
     });
     $$('[data-util-icon]').forEach((holder) => {
       holder.innerHTML = icon(holder.dataset.utilIcon === 'help' ? 'help' : 'settings');
-    });
-
-    $$('[data-switch-role]').forEach((button) => {
-      button.classList.toggle('is-selected', button.dataset.switchRole === state.role);
-      button.setAttribute('aria-checked', String(button.dataset.switchRole === state.role));
     });
 
     $('#activeAdmins').hidden = !isSuper;
@@ -523,7 +584,7 @@
         <div class="staff-login__card">
           <p class="eyebrow">Staff access</p>
           <h1 id="staffLoginTitle">Log in to your workspace</h1>
-          <p class="staff-login__sub">Admin and superadmin access for Barangay Bayugo Health Center.</p>
+          <p class="staff-login__sub">Each staff account opens only its assigned workspace. Admin accounts cannot access Superadmin.</p>
 
           <div class="login-roles" role="tablist" aria-label="Workspace role">
             <button class="${state.loginRole === 'admin' ? 'is-active' : ''}" type="button" role="tab"
@@ -554,8 +615,7 @@
           </button>
 
           <p class="staff-login__hint" data-login-hint>
-            Demo hint: any email and password works. This signs in as ${escapeHtml(demoUser.role)}.
-            You can switch roles from the user menu after signing in.
+            Demo ${escapeHtml(demoUser.role)} account: ${escapeHtml(demoUser.email)} · password ${DEMO_PASSWORD}
           </p>
         </div>
 
@@ -564,18 +624,28 @@
     `;
   }
 
-  function completeStaffLogin(role) {
+  function completeStaffLogin(account) {
+    const role = account.role;
+    const pending = state.pendingRoute;
+    const denied = Boolean(pending && pending.role !== role);
+
     state.authenticated = true;
+    state.accountEmail = account.email;
     state.loginRole = role;
     state.role = role;
+    state.pendingRoute = null;
     writeSession(AUTH_KEY, 'true');
+    writeSession(ACCOUNT_KEY, account.email);
     writeSession(ROLE_KEY, role);
 
-    const target = state.pendingRoute || { role, view: 'data' };
-    state.pendingRoute = null;
+    const view = pending && VIEWS[pending.view] ? pending.view : 'data';
+    setRoute(role, view);
 
-    showToast(`Signed in to the ${USERS[role].role} workspace.`);
-    setRoute(target.role, target.view);
+    if (denied) {
+      showToast(restrictedNotice(pending.role, role));
+    } else {
+      showToast(`Signed in to the ${USERS[role].role} workspace.`);
+    }
   }
 
   function submitStaffLogin(form) {
@@ -588,8 +658,22 @@
       return;
     }
 
+    const account = findStaffAccount(email);
+
+    if (!account || account.password !== password) {
+      if (error) error.textContent = 'Incorrect staff email or password. Try the demo account.';
+      return;
+    }
+
+    if (account.role !== state.loginRole) {
+      if (error) {
+        error.textContent = `This account has ${USERS[account.role].role} access. Select the ${USERS[account.role].role} tab to continue.`;
+      }
+      return;
+    }
+
     if (error) error.textContent = '';
-    completeStaffLogin(state.loginRole);
+    completeStaffLogin(account);
   }
 
   function renderView() {
@@ -1719,15 +1803,6 @@
       return;
     }
 
-    const roleButton = target.closest('[data-switch-role]');
-    if (roleButton) {
-      const nextRole = roleButton.dataset.switchRole;
-      closePopovers();
-      setRoute(nextRole, state.view);
-      showToast(`Switched to the ${USERS[nextRole].role} workspace.`);
-      return;
-    }
-
     if (target.closest('[data-open-settings]')) {
       closePopovers();
       openSettingsDialog();
@@ -1754,8 +1829,11 @@
       }
       const hint = $('[data-login-hint]');
       if (hint) {
-        hint.innerHTML = `Demo hint: any email and password works. This signs in as ${escapeHtml(USERS[state.loginRole].role)}. You can switch roles from the user menu after signing in.`;
+        const demoUser = USERS[state.loginRole];
+        hint.textContent = `Demo ${demoUser.role} account: ${demoUser.email} · password ${DEMO_PASSWORD}`;
       }
+      const error = $('[data-error="staff-login"]');
+      if (error) error.textContent = '';
       return;
     }
 
@@ -1763,15 +1841,18 @@
       const form = $('form[data-form="staff-login"]');
       if (!form) return;
       form.email.value = USERS[state.loginRole].email;
-      form.password.value = 'bayugo2026';
+      form.password.value = DEMO_PASSWORD;
       form.requestSubmit();
       return;
     }
 
     if (target.closest('[data-confirm-sign-out]')) {
       state.authenticated = false;
+      state.accountEmail = '';
       state.pendingRoute = null;
       writeSession(AUTH_KEY, null);
+      writeSession(ACCOUNT_KEY, null);
+      writeSession(ROLE_KEY, null);
       closeDialog();
       closeMobileNav();
       closePopovers();
@@ -1978,6 +2059,13 @@
 
     closeMobileNav();
     closePopovers();
+
+    if (state.screen === 'app' && guardRoute()) {
+      render();
+      viewRoot.scrollTop = 0;
+      return;
+    }
+
     render();
     viewRoot.scrollTop = 0;
   });
@@ -2003,10 +2091,19 @@
   }
 
   function goToPendingRoute() {
-    const target = state.pendingRoute || { role: state.loginRole, view: 'data' };
+    const role = sessionRole() || state.loginRole;
+    const pending = state.pendingRoute;
     state.pendingRoute = null;
-    state.role = target.role;
-    setRoute(target.role, target.view);
+
+    const view = pending && VIEWS[pending.view] ? pending.view : 'data';
+    const denied = Boolean(pending && pending.role !== role);
+
+    state.role = role;
+    setRoute(role, view);
+
+    if (denied) {
+      showToast(restrictedNotice(pending.role, role));
+    }
   }
 
   function boot() {
@@ -2025,6 +2122,11 @@
     if (!state.authenticated) {
       state.pendingRoute = { role: state.role, view: state.view };
       window.location.replace('#login');
+      return;
+    }
+
+    if (guardRoute()) {
+      render();
       return;
     }
 

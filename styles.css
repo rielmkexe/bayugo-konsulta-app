@@ -2102,17 +2102,24 @@ a { color: inherit; }
 }
 
 .screen--splash {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(105, 158, 255, .45), transparent 28%),
-    radial-gradient(circle at 12% 82%, rgba(225, 6, 0, .18), transparent 30%),
-    linear-gradient(160deg, #0b2d8b 0%, #061b57 100%);
+  background-color: #061b57;
+  background-image:
+    linear-gradient(180deg, rgba(4, 16, 45, .90) 0%, rgba(4, 16, 45, .56) 23%, rgba(4, 16, 45, .34) 42%, rgba(4, 16, 45, .52) 64%, rgba(4, 16, 45, .84) 84%, rgba(4, 16, 45, .94) 100%),
+    radial-gradient(80% 32% at 50% 46%, rgba(3, 12, 35, .58) 0%, rgba(3, 12, 35, .24) 62%, rgba(3, 12, 35, 0) 100%),
+    url("assets/health-center.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
+.screen--splash.is-active { height: 100%; }
 
 .splash {
   position: relative;
   isolation: isolate;
+  flex: 1;
   min-height: 100%;
-  padding: 34px 24px 26px;
+  padding: 34px 24px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2120,34 +2127,23 @@ a { color: inherit; }
   color: #fff;
 }
 
-.splash__orb {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .18);
-}
-
-.splash__orb--one {
-  top: -70px;
-  right: -80px;
-  width: 280px;
-  height: 280px;
-  background: rgba(255, 255, 255, .06);
-}
-
-.splash__orb--two {
-  bottom: 90px;
-  left: -120px;
-  width: 260px;
-  height: 260px;
-  background: rgba(255, 255, 255, .04);
-}
-
 .splash__brand {
+  position: relative;
   margin-top: auto;
   margin-bottom: auto;
   padding: 26px 0;
   text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+
+.splash__brand::before {
+  content: "";
+  position: absolute;
+  inset: -16px -24px;
+  z-index: -1;
+  border-radius: 150px;
+  background: radial-gradient(62% 62% at 50% 48%, rgba(3, 12, 35, .50) 0%, rgba(3, 12, 35, .20) 64%, rgba(3, 12, 35, 0) 100%);
+  filter: blur(10px);
 }
 
 .splash__logo {
@@ -2156,7 +2152,7 @@ a { color: inherit; }
   padding: 7px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 10px rgba(255, 255, 255, .1), 0 20px 44px rgba(0, 0, 0, .28);
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, .12), 0 20px 44px rgba(0, 0, 0, .38);
 }
 
 .splash__brand h1 {
@@ -2165,13 +2161,23 @@ a { color: inherit; }
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -1.2px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .50);
 }
 
 .splash__brand h1 span { color: #ff5a52; }
-.splash__brand p { margin-top: 8px; font-size: 13px; color: rgba(255, 255, 255, .8); }
+.splash__brand p { margin-top: 8px; font-size: 13px; color: rgba(255, 255, 255, .88); }
 .splash__foot { display: grid; gap: 10px; text-align: center; }
-.splash__place { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .9); }
-.splash__hint { font-size: 9px; color: rgba(255, 255, 255, .6); }
+.splash__place {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .94);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .50);
+}
+.splash__hint {
+  font-size: 9px;
+  color: rgba(255, 255, 255, .72);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+}
 
 .splash__staff {
   display: inline-flex;

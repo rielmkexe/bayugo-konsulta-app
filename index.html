@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/health-center.jpg">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -103,12 +103,18 @@
             <p>Your family’s health, connected.</p>
           </div>
           <div class="splash__foot">
+            <p class="sr-only">Background photo: the Barangay Bayugo Health Center building.</p>
             <p class="splash__place">Barangay Bayugo Health Center</p>
             <button class="btn btn--light btn--block" type="button" data-nav="login">Get Started</button>
             <button class="splash__staff" type="button" data-action="staff-login">
               <svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
               Health center staff log in
             </button>
+            <p class="splash__legal">
+              <button class="inline-link" type="button" data-nav="privacy-policy">Privacy Policy</button>
+              <span aria-hidden="true">•</span>
+              <button class="inline-link" type="button" data-nav="terms">Terms of Service</button>
+            </p>
             <p class="splash__hint">Resident app • Meycauayan, Bulacan</p>
           </div>
         </div>
@@ -118,7 +124,7 @@
       <section class="screen screen--auth" data-screen="login" aria-label="Log in">
         <div class="auth-shell">
           <div class="auth-brand">
-            <img src="assets/logo.png" alt="" width="52" height="52">
+            <img src="assets/logo.png" alt="BayuGo-Konsulta seal" width="52" height="52">
             <div><strong>BayuGo-<span>Konsulta</span></strong><small>Barangay Bayugo Health Center</small></div>
           </div>
 
@@ -153,7 +159,10 @@
             <svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
             Health center staff? Log in to the workspace
           </button>
-          <p class="auth-foot">Your health data is protected under RA 10173.</p>
+          <p class="auth-foot">By continuing, you agree to our
+            <button class="inline-link" type="button" data-nav="terms">Terms of Service</button> and
+            <button class="inline-link" type="button" data-nav="privacy-policy">Privacy Policy</button>.
+          </p>
         </div>
       </section>
 
@@ -202,6 +211,16 @@
                 <span>Re-enter your password</span>
                 <input name="confirm" type="password" autocomplete="new-password" placeholder="••••••••" required>
               </label>
+            </div>
+            <div class="consent-block">
+              <label class="consent">
+                <input type="checkbox" name="privacyConsent" required>
+                <span>I consent to the collection and processing of my health information by Barangay Bayugo Health Center under the Data Privacy Act of 2012 (RA 10173).</span>
+              </label>
+              <p class="consent-links">Read the
+                <button class="inline-link" type="button" data-nav="privacy-policy">Privacy Policy</button> and
+                <button class="inline-link" type="button" data-nav="terms">Terms of Service</button>.
+              </p>
             </div>
             <p class="field-error" data-error="register"></p>
             <button class="btn btn--primary btn--block" type="submit">Create account</button>
@@ -304,8 +323,8 @@
               </label>
             </div>
             <label class="field">
-              <span>Complete address</span>
-              <input name="address" type="text" autocomplete="street-address" placeholder="House no., street, subdivision" required>
+              <span>Complete address <em>(optional)</em></span>
+              <input name="address" type="text" autocomplete="street-address" placeholder="House no., street, subdivision">
             </label>
             <label class="field">
               <span>Gender</span>
@@ -339,8 +358,8 @@
       <!-- ================= PIN CODE ================= -->
       <section class="screen screen--auth screen--pin" data-screen="pin" aria-label="Enter your MPIN">
         <div class="auth-shell auth-shell--center pin-shell">
-          <img class="pin-logo" src="assets/logo.png" alt="" width="64" height="64">
-          <p class="eyebrow">SECURE ACCESS</p>
+          <img class="pin-logo" src="assets/logo.png" alt="BayuGo-Konsulta seal" width="64" height="64">
+          <p class="eyebrow">PIN ACCESS</p>
           <h1 class="auth-result-title">Enter Your MPIN</h1>
           <p class="auth-result-text">Enter your 4-digit PIN to access your account.</p>
 
@@ -386,7 +405,7 @@
           <div class="auth-heading">
             <p class="eyebrow">SECURITY</p>
             <h1>Create Your 4-Digit PIN</h1>
-            <p>Set a personal 4-digit PIN to keep your health records safe.</p>
+            <p>Set a personal 4-digit PIN to confirm it’s you when you open the app.</p>
           </div>
 
           <form class="auth-card auth-form" data-form="pin-creation" novalidate>
@@ -437,6 +456,119 @@
             <svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
             <p>For your safety, never share your OTP with anyone.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- ================= PRIVACY POLICY ================= -->
+      <section class="screen screen--auth" data-screen="privacy-policy" aria-label="Privacy Policy">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-action="go-back" aria-label="Go back">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>Privacy Policy</span>
+          </div>
+
+          <article class="legal">
+            <h1>Privacy Policy</h1>
+            <p class="legal__updated">Effective 7 December 2026</p>
+            <p class="legal__lead">Barangay Bayugo Health Center uses BayuGo-Konsulta to help residents view health records and book appointments. This policy explains what information the app collects and how it is used.</p>
+
+            <h2>Information we collect</h2>
+            <ul>
+              <li>Account details: full name, email address, and mobile number.</li>
+              <li>Profile details: birthdate and sex. A complete home address is optional and only needed if the health center must reach you at home.</li>
+              <li>Health information you provide: appointments, health concerns, vaccination records, and messages sent to the health center.</li>
+              <li>Family links you create, including the names and relationships of dependents you register.</li>
+            </ul>
+
+            <h2>Why we collect it</h2>
+            <p>We use this information to verify your identity, schedule and manage appointments, keep the health records you are allowed to view, and send service messages such as appointment updates. We do not collect information that is not needed for these purposes.</p>
+
+            <h2>Consent</h2>
+            <p>We collect and process your health information with your consent, in line with the Data Privacy Act of 2012 (RA 10173). You may withdraw consent at any time by deleting your account data or by contacting the health center. Withdrawing consent may limit which services we can provide.</p>
+
+            <h2>Where your data is stored</h2>
+            <p>In this demonstration app, the information you enter is saved in your browser’s local storage on this device. It is not sent to a remote server. Clearing your account data from Settings removes it from this device.</p>
+
+            <h2>Who can see your information</h2>
+            <ul>
+              <li>Authorized health center staff, when needed to provide care or manage your records.</li>
+              <li>Family members or guardians you approve through the family features.</li>
+              <li>We do not sell your information or share it for advertising.</li>
+            </ul>
+
+            <h2>Your rights</h2>
+            <p>Under RA 10173 you have the right to be informed, to access your data, to correct inaccurate entries, to object to processing, and to request erasure or blocking. You may also file a complaint with the National Privacy Commission.</p>
+
+            <h2>Delete your data</h2>
+            <p>You can delete the resident data saved on this device at any time. This removes your profile, appointments, family links, and settings from the browser.</p>
+            <div class="legal__actions">
+              <button class="btn btn--danger" type="button" data-action="open-delete-account">
+                <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+                Delete my data
+              </button>
+              <button class="btn btn--ghost" type="button" data-nav="settings">Open account settings</button>
+            </div>
+
+            <h2>Dependents and children</h2>
+            <p>A parent or guardian must provide consent before a dependent’s records are registered. Dependents may review their own information when they are able to do so.</p>
+
+            <h2>Changes to this policy</h2>
+            <p>We may update this policy when the app’s features change. The effective date above will show the latest version.</p>
+
+            <p class="legal__contact">Questions about your data? Contact Barangay Bayugo Health Center, Meycauayan, Bulacan, or call +63 917 555 1234.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TERMS OF SERVICE ================= -->
+      <section class="screen screen--auth" data-screen="terms" aria-label="Terms of Service">
+        <div class="auth-shell">
+          <div class="auth-topbar">
+            <button class="back-btn" type="button" data-action="go-back" aria-label="Go back">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span>Terms of Service</span>
+          </div>
+
+          <article class="legal">
+            <h1>Terms of Service</h1>
+            <p class="legal__updated">Effective 7 December 2026</p>
+            <p class="legal__lead">These terms apply when you use BayuGo-Konsulta, the resident app of Barangay Bayugo Health Center. By creating an account or using the app, you agree to them.</p>
+
+            <h2>Not a substitute for medical care</h2>
+            <p>The app helps you view records and manage appointments. It does not provide diagnosis or treatment and does not replace advice from a health professional. For an emergency, go to the nearest health facility or call local emergency services.</p>
+
+            <h2>Your account</h2>
+            <ul>
+              <li>Provide accurate details and keep them up to date.</li>
+              <li>Keep your password and PIN private. Do not share your account with others.</li>
+              <li>You are responsible for activity made through your account on this device.</li>
+              <li>Register dependents only if you are their parent or legal guardian.</li>
+            </ul>
+
+            <h2>Acceptable use</h2>
+            <p>Do not use the app to submit false information, access records you are not allowed to see, interfere with the service, or misuse another person’s data. We may suspend access when these terms are broken.</p>
+
+            <h2>Health records and documents</h2>
+            <p>Screens, certificates, and QR codes shown in the app are for reference and convenience. They do not replace official records issued by the health center. Confirm important details with health center staff before relying on them.</p>
+
+            <h2>Availability</h2>
+            <p>We aim to keep the app available, but it may be paused for maintenance or affected by issues outside our control. We do not guarantee uninterrupted access.</p>
+
+            <h2>Privacy</h2>
+            <p>Your information is handled as described in our
+              <button class="inline-link" type="button" data-nav="privacy-policy">Privacy Policy</button>.
+              Please read it together with these terms.
+            </p>
+
+            <h2>Changes</h2>
+            <p>We may update these terms as the app changes. The effective date above shows the latest version. Continuing to use the app after an update means you accept the revised terms.</p>
+
+            <h2>Contact</h2>
+            <p class="legal__contact">Barangay Bayugo Health Center, Meycauayan, Bulacan • +63 917 555 1234</p>
+          </article>
         </div>
       </section>
 
@@ -540,7 +672,7 @@
 
           <div class="note note--info note--compact">
             <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-            <p>This secure code gives authorized health workers access to your current medical profile.</p>
+            <p>This code lets authorized health workers open your current medical profile.</p>
           </div>
 
           <a class="btn btn--primary" href="assets/qr-katherine.svg" download="bayugo-health-qr-katherine.svg">
@@ -652,7 +784,7 @@
         <div class="cert-wrap" id="vaccinationCertificate">
           <article class="cert">
             <header class="cert__head">
-              <img src="assets/logo.png" alt="" width="48" height="48">
+              <img src="assets/logo.png" alt="Barangay Bayugo Health Center seal" width="48" height="48">
               <div>
                 <h2>BARANGAY BAYUGO HEALTH CENTER</h2>
                 <p>BAYUGO-KONSULTA VACCINATION RECORD</p>
@@ -668,7 +800,7 @@
                     <div><dt>Patient No.:</dt><dd>2026-1234-B</dd></div>
                     <div><dt>Date of Birth:</dt><dd>14/06/2019</dd></div>
                     <div><dt>Sex:</dt><dd>Male</dd></div>
-                    <div><dt>Official QR Code:</dt><dd class="cert__qr"><img src="assets/qr-kiel.svg" alt="QR code to verify this vaccination record" width="72" height="72"><span>Scan to Verify</span></dd></div>
+                    <div><dt>Record QR Code:</dt><dd class="cert__qr"><img src="assets/qr-kiel.svg" alt="QR code linking to Kiel Salvacion’s vaccination record" width="72" height="72"><span>Scan for details</span></dd></div>
                   </dl>
                 </section>
 
@@ -689,7 +821,7 @@
 
               <div class="cert__verify">
                 <div class="cert__seal">
-                  <img src="assets/logo.png" alt="" width="52" height="52">
+                  <img src="assets/logo.png" alt="Barangay Bayugo Health Center seal" width="52" height="52">
                 </div>
                 <div class="cert__sign">
                   <span>Authorized Signature:</span>
@@ -702,7 +834,7 @@
 
             <footer class="cert__foot">
               <p>THIS CERTIFICATE IS ISSUED ELECTRONICALLY BY THE BARANGAY BAYUGO HEALTH CENTER.</p>
-              <p>FOR INQUIRIES, CONTACT THE HEALTH CENTER. <strong>VERIFY AT QR CODE ABOVE</strong></p>
+              <p>FOR INQUIRIES, CONTACT THE HEALTH CENTER. <strong>SCAN THE QR CODE ABOVE FOR RECORD DETAILS</strong></p>
             </footer>
           </article>
         </div>
@@ -865,7 +997,7 @@
             <div class="avatar avatar--lg" id="editAvatar" aria-hidden="true">KS</div>
             <h2 id="editDisplayName">Katherine C. Salvacion</h2>
             <p>Patient No. 2026-1234</p>
-            <span class="badge badge--blue">Verified resident</span>
+            <span class="badge badge--blue">Registered resident</span>
           </div>
 
           <div class="edit-card">
@@ -932,7 +1064,7 @@
           </button>
           <button class="settings-item" type="button" data-sheet="change-password">
             <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
-            <span class="menu-item__text"><strong>Change your password</strong><small>Keep your account secure</small></span>
+            <span class="menu-item__text"><strong>Change your password</strong><small>Update your account password</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
           <button class="settings-item" type="button" data-nav="manage-notifications">
@@ -948,14 +1080,27 @@
         </div>
 
         <div class="settings-group">
-          <button class="settings-item" type="button" data-sheet="privacy">
+          <button class="settings-item" type="button" data-nav="privacy-policy">
             <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg></span>
-            <span class="menu-item__text"><strong>Privacy &amp; consent</strong><small>Data Privacy Act controls</small></span>
+            <span class="menu-item__text"><strong>Privacy Policy</strong><small>What we collect and how it is used</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="settings-item" type="button" data-nav="terms">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span class="menu-item__text"><strong>Terms of Service</strong><small>Rules for using the app</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
           <button class="settings-item" type="button" data-sheet="help">
             <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
             <span class="menu-item__text"><strong>Help &amp; support</strong><small>Contact the health center</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <button class="settings-item settings-item--danger" type="button" data-sheet="delete-account">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></span>
+            <span class="menu-item__text"><strong>Delete my account</strong><small>Remove your data from this device</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
         </div>
@@ -996,7 +1141,7 @@
         </div>
         <div class="note note--info">
           <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-          <p>Critical appointment updates are always sent for your safety.</p>
+          <p>Appointment reminders are recommended so you do not miss a visit.</p>
         </div>
       </section>
 
@@ -1139,7 +1284,7 @@
           <div class="avatar avatar--xl" aria-hidden="true">KS</div>
           <h1 id="profileName">Katherine C. Salvacion</h1>
           <p>Patient No. 2026-1234</p>
-          <span class="badge badge--light"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg> Verified resident</span>
+          <span class="badge badge--light"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg> Registered resident</span>
         </div>
 
         <div class="stat-row">
@@ -1179,9 +1324,14 @@
             <span class="menu-item__text"><strong>Settings</strong><small>PIN, password and linked device</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
-          <button class="menu-item" type="button" data-sheet="privacy">
+          <button class="menu-item" type="button" data-nav="privacy-policy">
             <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
-            <span class="menu-item__text"><strong>Privacy &amp; consent</strong><small>Data Privacy Act controls and sharing</small></span>
+            <span class="menu-item__text"><strong>Privacy Policy</strong><small>What we collect and how it is used</small></span>
+            <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="menu-item" type="button" data-nav="terms">
+            <span class="menu-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span class="menu-item__text"><strong>Terms of Service</strong><small>Rules for using the app</small></span>
             <svg class="icon menu-item__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
           <button class="menu-item" type="button" data-sheet="help">
@@ -1271,6 +1421,6 @@
 ============================================================ -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

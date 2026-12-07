@@ -654,7 +654,12 @@
           </p>
         </div>
 
-        <p class="staff-login__foot">Protected under the Data Privacy Act of 2012 (RA 10173).</p>
+        <p class="staff-login__foot">Handled in line with the Data Privacy Act of 2012 (RA 10173).</p>
+        <p class="staff-login__legal">
+          <a href="../index.html#privacy-policy">Privacy Policy</a>
+          <span aria-hidden="true">•</span>
+          <a href="../index.html#terms">Terms of Service</a>
+        </p>
       </section>
     `;
   }

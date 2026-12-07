@@ -35,6 +35,8 @@ You can also open the HTML files directly, but a local server is recommended so 
 | `#pin` | Enter 4-digit MPIN |
 | `#pin-creation` | Create / change PIN |
 | `#forgot-pin` | Forgot PIN |
+| `#privacy-policy` | Privacy Policy |
+| `#terms` | Terms of Service |
 
 ### Resident app
 
@@ -88,6 +90,15 @@ The workspace includes live search and filters, CSV export, stock editing, patie
 
 The workspace uses sample data held in browser memory and resets on reload. Changes made during a session are reflected immediately across the dashboard, stocks, and patient log.
 
+## Privacy and compliance
+
+- **Privacy Policy** (`#privacy-policy`) and **Terms of Service** (`#terms`) are public screens reachable from the splash screen, login footer, registration form, Profile, Settings, and the staff login footer.
+- **Consent** is required before creating an account, booking an appointment, or registering a family member. The registration form links directly to both policy screens.
+- **Data minimization** — the complete home address is optional and labelled as such; only details needed to identify the resident, contact them, and manage care are requested.
+- **No unsupported claims** — copy avoids guarantees such as “secure”, “tamper-proof”, “official”, or “verified.” The app describes what it does rather than promising outcomes.
+- **Alt text** — logos, QR codes, and certificates include descriptive alternative text; the splash photo has a screen-reader description.
+- **Data deletion** — Settings → **Delete my account** removes the resident data saved in `localStorage` after an explicit confirmation. The same option is available from the Privacy Policy.
+
 ## Demo account
 
 The app is a front-end prototype, so authentication runs locally:
@@ -108,8 +119,8 @@ The app is a front-end prototype, so authentication runs locally:
 - **Dependent details** — main info and immunization tracker tabs, QR, vaccination certificate link.
 - **Health records** — member switcher, E-Reseta, medical certificate, vaccination record, printable document modal.
 - **Vaccination card** — printable/downloadable certificate, print-optimized A4 layout.
-- **Profile** — full profile editor, messages, settings, privacy sheet, help sheet, data export.
-- **Settings and security** — PIN change, password change sheet, notification preferences, linked-device management, logout.
+- **Profile** — full profile editor, messages, settings, privacy policy, terms, help sheet, data export.
+- **Settings and security** — PIN change, password change sheet, notification preferences, linked-device management, data deletion, logout.
 - **My QR** — downloadable health QR.
 - **Persistence** — profile, appointments, family members, dependents, devices, notification/message reads, auth state, and settings are stored in `localStorage` under `bayugo-konsulta-app-v1`.
 
@@ -138,6 +149,6 @@ The app is a front-end prototype, so authentication runs locally:
 - Sample resident data is used throughout (Katherine C. Salvacion and family). The app is a prototype and has no backend.
 - The workspace uses 48 sample visits and 12 tracked medicines, with no backend or cross-reload persistence.
 - The QR codes encode demo verification URLs and are static SVG assets.
-- To reset all local changes, clear `bayugo-konsulta-app-v1` from browser storage or run `localStorage.removeItem('bayugo-konsulta-app-v1')` in the console.
+- To reset all local changes, use **Settings → Delete my account**, clear `bayugo-konsulta-app-v1` from browser storage, or run `localStorage.removeItem('bayugo-konsulta-app-v1')` in the console.
 - Print/PDF actions use the browser print dialog. Choose “Save as PDF” to keep a digital copy.
 - Design tokens were sampled from the Figma frames: navy `#0b2d8b`, sky `#dff0ff`, `#cce0f0`, peach `#fae1d2`, red `#e10600`.

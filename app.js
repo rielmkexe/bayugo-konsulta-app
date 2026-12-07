@@ -628,11 +628,12 @@
     filters: { title: 'Filter notifications', subtitle: 'Choose which updates you want to see.' },
     'personal-info': { title: 'Personal information', subtitle: 'Keep your resident profile up to date.' },
     'notification-settings': { title: 'Notification settings', subtitle: 'Choose the updates you receive.' },
-    privacy: { title: 'Privacy & consent', subtitle: 'Your health data, protected.' },
+    privacy: { title: 'Privacy & consent', subtitle: 'How your information is collected and used.' },
     help: { title: 'Help & support', subtitle: 'We are here for you.' },
     invite: { title: 'Invitation pending', subtitle: 'Lloyd Salvacion • Spouse' },
     'cancel-appointment': { title: 'Cancel appointment', subtitle: 'This cannot be undone.' },
     'change-password': { title: 'Change password', subtitle: 'Use at least 6 characters.' },
+    'delete-account': { title: 'Delete my account', subtitle: 'This removes your data from this device.' },
     message: { title: 'Message', subtitle: '' },
   };
 
@@ -759,7 +760,7 @@
 
   const AUTH_SCREENS = [
     'splash', 'login', 'register', 'verify', 'personal-details', 'account-created',
-    'pin', 'pin-creation', 'forgot-pin',
+    'pin', 'pin-creation', 'forgot-pin', 'privacy-policy', 'terms',
   ];
 
   const SCREENS = [
@@ -779,6 +780,8 @@
     pin: 'Enter MPIN',
     'pin-creation': 'Create PIN',
     'forgot-pin': 'Forgot PIN',
+    'privacy-policy': 'Privacy Policy',
+    terms: 'Terms of Service',
     home: 'Home',
     notifications: 'Notifications',
     messages: 'Messages',
@@ -834,6 +837,7 @@
   let bookingDraft = null;
   let bookingReviewed = false;
   let bookingReturnScreen = 'services';
+  let legalReturnScreen = 'login';
 
   /* ------------------------------------------------------------------ *
    *  Header / tabbar
@@ -876,12 +880,17 @@
    *  Navigation
    * ------------------------------------------------------------------ */
 
+  const LEGAL_SCREENS = ['privacy-policy', 'terms'];
+
   function navigate(screen, options = {}) {
     if (!SCREENS.includes(screen)) screen = 'home';
 
     closeSheet(true);
     closeDocument(true);
 
+    if (LEGAL_SCREENS.includes(screen) && !LEGAL_SCREENS.includes(currentScreen)) {
+      legalReturnScreen = currentScreen;
+    }
     if (screen === 'home' && pendingHomeDate) {
       selectedDate = pendingHomeDate;
       weekStart = startOfWeek(parseISO(selectedDate));
@@ -1033,6 +1042,7 @@
     const phone = String(data.get('phone') || '').trim();
     const password = String(data.get('password') || '');
     const confirm = String(data.get('confirm') || '');
+    const consent = data.get('privacyConsent');
     const error = $('[data-error="register"]', form);
     error.textContent = '';
 
@@ -1054,6 +1064,10 @@
     }
     if (password !== confirm) {
       error.textContent = 'Your passwords do not match.';
+      return;
+    }
+    if (!consent) {
+      error.textContent = 'Please agree to the Privacy Policy and Terms of Service to continue.';
       return;
     }
 
@@ -1088,7 +1102,7 @@
     const error = $('[data-error="details"]', form);
     error.textContent = '';
 
-    if (!birthdate || !municipality || !barangay || !address || !sex) {
+    if (!birthdate || !municipality || !barangay || !sex) {
       error.textContent = 'Please complete all your personal details.';
       return;
     }
@@ -1101,7 +1115,7 @@
       sex,
       phone: registrationDraft.phone || state.profile.phone,
       email: registrationDraft.email || state.profile.email,
-      address: `${address}, ${barangay}, ${municipality}`,
+      address: address ? `${address}, ${barangay}, ${municipality}` : `${barangay}, ${municipality}`,
     };
     state.auth.email = state.profile.email;
     state.auth.signedIn = true;
@@ -1201,6 +1215,11 @@
     saveState();
     navigate('splash');
     showToast('You have been logged out.');
+  }
+
+  function goBack() {
+    const target = LEGAL_SCREENS.includes(legalReturnScreen) ? 'login' : legalReturnScreen;
+    navigate(SCREENS.includes(target) ? target : 'login');
   }
 
   /* ------------------------------------------------------------------ *
@@ -1428,7 +1447,7 @@
           <div class="sheet-kv message-sheet__meta">
             <div>
               <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
-              <div><strong>Barangay Bayugo Health Center</strong><small>Official message</small></div>
+              <div><strong>Barangay Bayugo Health Center</strong><small>Health center message</small></div>
             </div>
           </div>
         </div>
@@ -2783,7 +2802,7 @@
             <div><strong>Barangay announcements</strong><small>Vaccination drives and health programs</small></div>
             <label class="switch"><input type="checkbox" data-setting="announcements" ${s.announcements ? 'checked' : ''}><span></span></label>
           </div>
-          <p class="field-help" style="margin-top:10px">Critical appointment updates are always sent for your safety.</p>
+          <p class="field-help" style="margin-top:10px">Appointment reminders are recommended so you do not miss a visit.</p>
         `,
       };
     }
@@ -2819,17 +2838,43 @@
       return {
         ...SHEET_TITLES.privacy,
         body: `
-          <p class="sheet-text">Your health information is protected under the <strong>Data Privacy Act of 2012 (RA 10173)</strong>. BayuGo-Konsulta only shares your records with authorized health workers and the family members you approve.</p>
+          <p class="sheet-text">Your health information is handled in line with the <strong>Data Privacy Act of 2012 (RA 10173)</strong>. BayuGo-Konsulta only shares your records with authorized health workers and the family members you approve.</p>
           <ul class="sheet-list">
             <li>You control which family members can view your records.</li>
             <li>Dependent records are managed by a parent or guardian.</li>
-            <li>Every access is logged for your protection.</li>
-            <li>You may request a copy or correction of your data at any time.</li>
+            <li>You can download a copy of the data saved for you.</li>
+            <li>You can delete your account data from this device at any time.</li>
           </ul>
+          <button class="btn btn--ghost sheet-cta" type="button" data-nav="privacy-policy">Read the full Privacy Policy</button>
+          <button class="btn btn--ghost sheet-cta" type="button" data-nav="terms">Read the Terms of Service</button>
           <button class="btn btn--ghost sheet-cta" type="button" data-action="download-data">
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             Download my data
           </button>
+          <button class="btn btn--danger sheet-cta" type="button" data-action="open-delete-account">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+            Delete my data
+          </button>
+        `,
+      };
+    }
+
+    if (type === 'delete-account') {
+      return {
+        ...SHEET_TITLES['delete-account'],
+        body: `
+          <p class="sheet-text">This will delete your resident profile, appointments, family links and settings saved on this device. This cannot be undone.</p>
+          <form class="sheet-form" data-form="delete-account" novalidate>
+            <label class="consent">
+              <input type="checkbox" name="confirmDelete" required>
+              <span>I understand that my data on this device will be deleted.</span>
+            </label>
+            <p class="field-error" data-error="delete-account"></p>
+            <div class="sheet-actions">
+              <button class="btn btn--ghost" type="button" data-close-sheet>Cancel</button>
+              <button class="btn btn--danger" type="submit">Delete my data</button>
+            </div>
+          </form>
         `,
       };
     }
@@ -2986,6 +3031,18 @@
     showToast('Your data download has started.');
   }
 
+  function deleteAccountData() {
+    localStorage.removeItem(STORAGE_KEY);
+    state = freshState();
+    registrationDraft = { fullName: '', email: '', phone: '' };
+    pinBuffer = '';
+    closeSheet(true);
+    renderHome();
+    renderProfile();
+    navigate('splash');
+    showToast('Your data has been deleted from this device.');
+  }
+
   function printCertificate() {
     document.body.classList.add('cert-print');
     const cleanup = () => {
@@ -3042,6 +3099,12 @@
         break;
       case 'download-data':
         downloadData();
+        break;
+      case 'open-delete-account':
+        openSheet('delete-account');
+        break;
+      case 'go-back':
+        goBack();
         break;
       case 'demo-login':
         signInDemo();
@@ -3434,6 +3497,21 @@
 
       closeSheet(true);
       showToast('Your password has been updated.');
+      return;
+    }
+
+    if (form.dataset.form === 'delete-account') {
+      const data = new FormData(form);
+      const confirmed = data.get('confirmDelete');
+      const error = $('[data-error="delete-account"]', form);
+      error.textContent = '';
+
+      if (!confirmed) {
+        error.textContent = 'Please confirm that you want to delete your data.';
+        return;
+      }
+
+      deleteAccountData();
     }
   });
 

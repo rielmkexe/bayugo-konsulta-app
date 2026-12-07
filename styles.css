@@ -1650,6 +1650,27 @@ a { color: inherit; }
 .menu-item__text small { font-size: 9.5px; color: var(--muted); }
 .menu-item__chevron { width: 15px; height: 15px; flex: none; color: #9ca3af; }
 
+.profile-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border: 1.2px solid #f0b4ae;
+  border-radius: 12px;
+  background: #fff8f7;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+
+.profile-logout:hover { background: #fef3f2; border-color: #e58d85; }
+.profile-logout .icon { width: 17px; height: 17px; }
+
 .profile-foot { margin: 14px 0 4px; text-align: center; font-size: 9px; color: #6b7280; }
 
 /* ==========================================================================
@@ -2600,8 +2621,6 @@ a { color: inherit; }
 }
 
 .settings-item:hover { background: #f7fbff; transform: translateX(1px); }
-.settings-item--danger .menu-item__icon { background: #fdeceb; color: #b42318; }
-.settings-item--danger strong { color: #b42318; }
 
 .device-card {
   display: grid;

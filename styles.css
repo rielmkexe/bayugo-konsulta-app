@@ -1375,6 +1375,30 @@ a { color: inherit; }
 
 .field textarea { min-height: 70px; resize: vertical; }
 
+/* Password show / hide toggle */
+.pw-wrap { position: relative; display: flex; align-items: center; }
+.pw-wrap > input { padding-right: 40px; }
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7b8f;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.pw-toggle:hover { background: rgba(11, 45, 139, .07); color: var(--navy); }
+.pw-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+.pw-toggle .icon { width: 17px; height: 17px; }
+
 .service-picker,
 .patient-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 

@@ -318,6 +318,40 @@
     return Number(value) === 1 ? singular : pluralForm;
   }
 
+  /* Show / hide password toggles */
+  function enhancePasswordInput(input) {
+    if (!input || input.dataset.pwReady === 'true') return;
+    input.dataset.pwReady = 'true';
+
+    const wrap = document.createElement('span');
+    wrap.className = 'pw-wrap';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pw-toggle';
+    button.dataset.pwToggle = '';
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', 'Show password');
+    button.innerHTML = icon('eye');
+    wrap.appendChild(button);
+  }
+
+  function enhancePasswordFields(root = document) {
+    root.querySelectorAll('input[type="password"]').forEach(enhancePasswordInput);
+  }
+
+  function togglePasswordVisibility(button) {
+    const input = button.parentElement.querySelector('input');
+    if (!input) return;
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(reveal));
+    button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+    button.innerHTML = icon(reveal ? 'eye-off' : 'eye');
+  }
+
   /* ------------------------------------------------------------------------
      Stock helpers
      ------------------------------------------------------------------------ */
@@ -558,6 +592,7 @@
       document.body.dataset.role = state.loginRole;
       document.title = 'Staff log in • BayuGo-Konsulta Workspace';
       viewRoot.innerHTML = renderLogin();
+      enhancePasswordFields(viewRoot);
       return;
     }
 
@@ -1727,6 +1762,13 @@
      ------------------------------------------------------------------------ */
 
   document.addEventListener('click', (event) => {
+    const passwordToggle = event.target.closest('[data-pw-toggle]');
+    if (passwordToggle) {
+      event.preventDefault();
+      togglePasswordVisibility(passwordToggle);
+      return;
+    }
+
     const target = event.target;
 
     const routeLink = target.closest('[data-route-link]');

@@ -34,6 +34,48 @@
     .join('')
     .toUpperCase();
 
+  /* Show / hide password toggles */
+  const PW_EYE = '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>';
+  const PW_EYE_OFF = '<svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>';
+
+  function enhancePasswordInput(input) {
+    if (!input || input.dataset.pwReady === 'true') return;
+    input.dataset.pwReady = 'true';
+
+    const wrap = document.createElement('span');
+    wrap.className = 'pw-wrap';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pw-toggle';
+    button.dataset.pwToggle = '';
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', passwordToggleLabel(input, false));
+    button.innerHTML = PW_EYE;
+    wrap.appendChild(button);
+  }
+
+  function enhancePasswordFields(root = document) {
+    $$('input[type="password"]', root).forEach(enhancePasswordInput);
+  }
+
+  function passwordToggleLabel(input, reveal) {
+    const isPin = input.inputMode === 'numeric' || /pin/i.test(input.name);
+    return `${reveal ? 'Hide' : 'Show'} ${isPin ? 'PIN' : 'password'}`;
+  }
+
+  function togglePasswordVisibility(button) {
+    const input = button.parentElement.querySelector('input');
+    if (!input) return;
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(reveal));
+    button.setAttribute('aria-label', passwordToggleLabel(input, reveal));
+    button.innerHTML = reveal ? PW_EYE_OFF : PW_EYE;
+  }
+
   const splitFullName = (value) => {
     const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return { first: '', middle: '', last: '' };
@@ -2854,6 +2896,7 @@
     sheetSubtitle.textContent = content.subtitle || '';
     sheetSubtitle.hidden = !content.subtitle;
     sheetBody.innerHTML = content.body;
+    enhancePasswordFields(sheetBody);
 
     lastFocused = document.activeElement;
     sheet.hidden = false;
@@ -3059,6 +3102,13 @@
    * ------------------------------------------------------------------ */
 
   document.addEventListener('click', (event) => {
+    const passwordToggle = event.target.closest('[data-pw-toggle]');
+    if (passwordToggle) {
+      event.preventDefault();
+      togglePasswordVisibility(passwordToggle);
+      return;
+    }
+
     const closeSheetButton = event.target.closest('[data-close-sheet]');
     if (closeSheetButton) {
       closeSheet();
@@ -3425,6 +3475,7 @@
 
   function init() {
     setGreeting();
+    enhancePasswordFields();
 
     renderHome();
     renderFamily();
